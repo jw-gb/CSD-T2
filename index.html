@@ -439,6 +439,146 @@
       background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
     }
 
+    .bw-card {
+      border-color: #d97706;
+    }
+
+    .bw-card .card-art {
+      background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 55%, #dcfce7 100%);
+    }
+
+    .bw-card .play-pill {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+    }
+
+    #bw-prompt-banner {
+      max-width: min(92vw, 860px);
+      white-space: normal;
+      text-align: center;
+      line-height: 1.35;
+      border-radius: 28px;
+      padding: 10px 22px;
+      justify-content: center;
+      font-size: clamp(15px, 2.2vw, 22px);
+    }
+
+    #bw-next-btn {
+      position: absolute;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) scale(0.85);
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #ffffff;
+      border: 5px solid #ffffff;
+      border-radius: 999px;
+      padding: clamp(12px, 2vw, 18px) clamp(28px, 4.8vw, 48px);
+      font-size: clamp(20px, 3vw, 29px);
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #b45309, 0 16px 32px rgba(217, 119, 6, 0.42);
+      z-index: 16;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    #bw-next-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) scale(1);
+    }
+
+    #bw-next-btn:active {
+      transform: translateX(-50%) scale(0.95);
+    }
+
+    .gba-card {
+      border-color: #f59e0b;
+    }
+
+    .gba-card .card-art {
+      background: linear-gradient(135deg, #fef3c7 0%, #fce7f3 52%, #dbeafe 100%);
+    }
+
+    .gba-card .play-pill {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 6px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(15, 35, 65, 0.14);
+      border: 3px solid rgba(255, 255, 255, 0.96);
+      pointer-events: auto;
+    }
+
+    .mode-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 900;
+      font-size: clamp(14px, 2vw, 19px);
+      cursor: pointer;
+      color: #475569;
+      background: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.34);
+    }
+
+    .mode-btn.travel.active {
+      background: #16a34a;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.34);
+    }
+
+    .mode-btn.easy.active {
+      background: #f59e0b;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.38);
+    }
+
+    @media (max-width: 780px) {
+      .mode-switch {
+        padding: 4px;
+        gap: 4px;
+      }
+      .mode-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+        gap: 4px;
+      }
+    }
+
+    .mode-btn:active {
+      transform: scale(0.95);
+    }
+
+    #gba-prompt-banner {
+      max-width: min(92vw, 820px);
+      white-space: normal;
+      text-align: center;
+      line-height: 1.3;
+      border-radius: 26px;
+      padding: 8px 20px;
+      justify-content: center;
+      font-size: clamp(14px, 2.1vw, 20px);
+    }
+
     .card-title {
       margin: 0 0 8px 0;
       font-size: clamp(22px, 3.2vw, 30px);
@@ -960,6 +1100,87 @@
       </div>
     </section>
 
+    <!-- ==================== GAME 7: THEME 4 BIG WASTER POSTERS ==================== -->
+    <section id="bw-screen" class="screen" aria-label="大嘥鬼講乜嘢">
+      <canvas id="bw-canvas" class="game-canvas"></canvas>
+
+      <div class="hud">
+        <div class="hud-left">
+          <button id="bw-home-btn" class="icon-btn" title="返回主題" aria-label="返回主題">🏠</button>
+          <div class="steps-bar">
+            <div id="bw-step-1" class="step-pill active">
+              <span>🔍</span><span class="step-label">1. 搵大嘥鬼</span>
+            </div>
+            <span class="step-arrow">➔</span>
+            <div id="bw-step-2" class="step-pill">
+              <span>💬</span><span class="step-label">2. 聽佢講</span>
+            </div>
+          </div>
+        </div>
+        <div class="hud-buttons">
+          <button id="bw-cue-btn" class="icon-btn" title="再聽一次" aria-label="再聽一次">🗣️</button>
+          <button id="bw-sound-btn" class="icon-btn" title="開關聲音" aria-label="開關聲音">🔊</button>
+          <button id="bw-reset-btn" class="icon-btn" title="重新洗牌" aria-label="重新洗牌">🔄</button>
+        </div>
+      </div>
+
+      <div id="bw-prompt-banner" class="prompt-banner top-prompt">
+        <span id="bw-prompt-icon">🔍</span><span id="bw-prompt-text">喺海報搵出「大嘥鬼」，點一點佢！ (1/7)</span>
+      </div>
+
+      <button id="bw-next-btn" type="button">
+        <span id="bw-next-label">下一張</span><span>➡️</span>
+      </button>
+
+      <div id="bw-round-banner" class="round-banner" aria-live="polite">
+        <div class="round-emoji">👾💬♻️🎉</div>
+        <div class="round-title">太棒了！全部海報完成！</div>
+        <div class="round-sub">大嘥鬼教你減廢回收貼士，記得日日做到呀！</div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME 8: THEME 5 GBA PUZZLE & TRAVEL ==================== -->
+    <section id="gba-screen" class="screen" aria-label="粵港澳大灣區拼圖與旅遊">
+      <canvas id="gba-canvas" class="game-canvas"></canvas>
+
+      <div class="hud">
+        <div class="hud-left">
+          <button id="gba-home-btn" class="icon-btn" title="返回主題" aria-label="返回主題">🏠</button>
+          <div class="mode-switch" role="tablist" aria-label="遊戲模式切換">
+            <button id="gba-mode-puzzle" class="mode-btn active" type="button" role="tab" aria-selected="true">
+              <span>🧩</span><span>1. 拼圖</span>
+            </button>
+            <button id="gba-mode-travel" class="mode-btn travel" type="button" role="tab" aria-selected="false">
+              <span>✈️</span><span>2. 旅遊</span>
+            </button>
+          </div>
+          <div id="gba-diff-switch" class="mode-switch" role="tablist" aria-label="拼圖難度切換">
+            <button id="gba-diff-easy" class="mode-btn easy" type="button" role="tab" aria-selected="false">
+              <span>⭐</span><span>容易</span>
+            </button>
+            <button id="gba-diff-hard" class="mode-btn active" type="button" role="tab" aria-selected="true">
+              <span>💪</span><span>困難</span>
+            </button>
+          </div>
+        </div>
+        <div class="hud-buttons">
+          <button id="gba-cue-btn" class="icon-btn" title="聽語音提示" aria-label="聽語音提示">🗣️</button>
+          <button id="gba-sound-btn" class="icon-btn" title="開關聲音" aria-label="開關聲音">🔊</button>
+          <button id="gba-reset-btn" class="icon-btn" title="重新開始拼圖" aria-label="重新開始拼圖">🔄</button>
+        </div>
+      </div>
+
+      <div id="gba-prompt-banner" class="prompt-banner top-prompt">
+        <span id="gba-prompt-icon">🧩</span><span id="gba-prompt-text">把大灣區顏色板塊拖到地圖正確位置！ (0/11)</span>
+      </div>
+
+      <div id="gba-round-banner" class="round-banner" aria-live="polite">
+        <div class="round-emoji">🌉🗺️✈️🎉</div>
+        <div class="round-title">太棒了！大灣區地圖拼好啦！</div>
+        <div class="round-sub">即刻進入旅遊模式，點一點各個城市去睇靚景啦！</div>
+      </div>
+    </section>
+
     <div id="no-js-notice">
       ⚠️ 請使用 <strong>Safari</strong> 瀏覽器開啟此遊戲！<br />
       （在 iPad「檔案」預覽模式中無法執行互動動畫，請點選分享 ⬆️ →「在 Safari 中開啟」。）
@@ -1062,7 +1283,9 @@
         document.getElementById("infra-sound-btn"),
         document.getElementById("kt-sound-btn"),
         document.getElementById("hsk-sound-btn"),
-        document.getElementById("recycle-sound-btn")
+        document.getElementById("recycle-sound-btn"),
+        document.getElementById("bw-sound-btn"),
+        document.getElementById("gba-sound-btn")
       ];
 
       class SharedAudio {
@@ -1078,6 +1301,7 @@
           this.hkVoice = null;
           this.isSpeaking = false;
           this.speechFallbackTimer = null;
+          this.currentUtterance = null;
           this.ctxUnlocked = false;
           this.isFileProtocol = window.location.protocol === "file:";
           this.isIOS =
@@ -1163,31 +1387,99 @@
           }
         }
 
-        speak(text) {
-          if (!this.enabled || !("speechSynthesis" in window) || !text) return;
+        speak(text, opts = {}) {
+          const onComplete = typeof opts.onComplete === "function" ? opts.onComplete : null;
+          if (!this.enabled || !("speechSynthesis" in window) || !text) {
+            if (onComplete) {
+              const estMs = Math.max(1500, (text ? text.length : 6) * 160);
+              this.speechFallbackTimer = setTimeout(onComplete, estMs);
+            }
+            return;
+          }
           try {
             if (!this.hkVoice) this.refreshHKVoice();
             this.stopSpeech();
             const u = new SpeechSynthesisUtterance(text);
+            this.currentUtterance = u;
             u.lang = "zh-HK";
             if (this.hkVoice) u.voice = this.hkVoice;
-            u.rate = 0.9;
-            u.pitch = 1.05;
+            u.rate = opts.rate != null ? opts.rate : 0.9;
+            u.pitch = opts.pitch != null ? opts.pitch : 1.05;
             u.volume = 1.0;
             this.isSpeaking = true;
+            let completed = false;
             const done = () => {
+              if (completed) return;
+              completed = true;
               this.isSpeaking = false;
               if (this.speechFallbackTimer) {
                 clearTimeout(this.speechFallbackTimer);
                 this.speechFallbackTimer = null;
               }
+              if (onComplete) onComplete();
             };
             u.onend = done;
             u.onerror = done;
-            this.speechFallbackTimer = setTimeout(done, Math.max(4000, text.length * 320));
+            this.speechFallbackTimer = setTimeout(done, Math.max(6000, text.length * 420));
             window.speechSynthesis.speak(u);
           } catch (_) {
             this.isSpeaking = false;
+            if (onComplete) onComplete();
+          }
+        }
+
+        speakSequence(texts, opts = {}) {
+          const list = (texts || []).filter((t) => typeof t === "string" && t.trim().length > 0);
+          const onComplete = typeof opts.onComplete === "function" ? opts.onComplete : null;
+          if (list.length === 0) {
+            if (onComplete) onComplete();
+            return;
+          }
+          const totalLen = list.reduce((sum, s) => sum + s.length, 0);
+          if (!this.enabled || !("speechSynthesis" in window)) {
+            if (onComplete) {
+              this.speechFallbackTimer = setTimeout(onComplete, Math.max(2200, totalLen * 165));
+            }
+            return;
+          }
+          try {
+            if (!this.hkVoice) this.refreshHKVoice();
+            this.stopSpeech();
+            const utterances = [];
+            this.currentUtterance = utterances;
+            this.isSpeaking = true;
+            let completed = false;
+            const done = () => {
+              if (completed) return;
+              completed = true;
+              this.isSpeaking = false;
+              if (this.speechFallbackTimer) {
+                clearTimeout(this.speechFallbackTimer);
+                this.speechFallbackTimer = null;
+              }
+              if (onComplete) onComplete();
+            };
+            list.forEach((rawText, idx) => {
+              const spoken = idx < list.length - 1 && !/[。！？!?,.，]$/.test(rawText) ? `${rawText}。` : rawText;
+              const u = new SpeechSynthesisUtterance(spoken);
+              u.lang = "zh-HK";
+              if (this.hkVoice) u.voice = this.hkVoice;
+              u.rate = opts.rate != null ? opts.rate : 0.9;
+              u.pitch = opts.pitch != null ? opts.pitch : 1.05;
+              u.volume = 1.0;
+              if (idx === list.length - 1) {
+                u.onend = done;
+                u.onerror = done;
+              }
+              utterances.push(u);
+            });
+            this.speechFallbackTimer = setTimeout(done, Math.max(7000, totalLen * 440));
+            for (const u of utterances) {
+              window.speechSynthesis.speak(u);
+            }
+          } catch (_) {
+            this.isSpeaking = false;
+            if (onComplete) onComplete();
           }
         }
 
@@ -1318,14 +1610,13 @@
       }
 
       // Imgur gallery-ID loader (tries .png then .jpg, pre-scales onto a small offscreen canvas)
-      function loadImgurSprite(imgurId) {
+      function loadImgurSprite(imgurId, maxSide = 280) {
         const state = { img: new Image(), thumb: null, w: 0, h: 0, ready: false, failed: false, triedJpg: false };
         state.img.decoding = "async";
         state.img.onload = () => {
           const nw = state.img.naturalWidth || 0;
           const nh = state.img.naturalHeight || 0;
           if (nw > 0 && nh > 0) {
-            const maxSide = 280;
             const scale = Math.min(1, maxSide / Math.max(nw, nh));
             const tw = Math.max(1, Math.round(nw * scale));
             const th = Math.max(1, Math.round(nh * scale));
@@ -7301,6 +7592,2073 @@
       }
 
       // =========================================================
+      // GAME 7: THEME 4 BIG WASTER POSTER SEARCH & SPEECH MODULE
+      // =========================================================
+      function createBigWasterGame() {
+        const canvas = document.getElementById("bw-canvas");
+        const ctx = canvas.getContext("2d");
+        const vpTracker = createViewportTracker(canvas);
+        const step1El = document.getElementById("bw-step-1");
+        const step2El = document.getElementById("bw-step-2");
+        const promptBanner = document.getElementById("bw-prompt-banner");
+        const promptIcon = document.getElementById("bw-prompt-icon");
+        const promptText = document.getElementById("bw-prompt-text");
+        const nextBtn = document.getElementById("bw-next-btn");
+        const nextLabel = document.getElementById("bw-next-label");
+        const roundBanner = document.getElementById("bw-round-banner");
+        const cueBtn = document.getElementById("bw-cue-btn");
+        const resetBtn = document.getElementById("bw-reset-btn");
+
+        const POSTERS = [
+          {
+            id: "p1",
+            imgurId: "D7P3nOS",
+            quote: "我地可以分類回收好多種唔同物品，除咗廢紙、鋁罐、膠樽，仲有玻璃、充電池、電器",
+            mascot: { cx: 0.815, cy: 0.068, rx: 0.105, ry: 0.060 },
+            fallbackRatio: 0.707,
+            sprite: null
+          },
+          {
+            id: "p2",
+            imgurId: "rKW3ix2",
+            quote: "珍惜食物，咪做大嘥鬼！食得晒，至好嗌！",
+            mascot: { cx: 0.305, cy: 0.415, rx: 0.255, ry: 0.250 },
+            fallbackRatio: 0.707,
+            sprite: null
+          },
+          {
+            id: "p3",
+            imgurId: "I8kMLDH",
+            quote: "電腦、電視機、洗衣機都可以回收",
+            mascot: { cx: 0.190, cy: 0.555, rx: 0.155, ry: 0.110 },
+            fallbackRatio: 0.707,
+            sprite: null
+          },
+          {
+            id: "p4",
+            imgurId: "9IQ6g9O",
+            quote: "打個電話就會有人嚟回收啦",
+            mascot: { cx: 0.575, cy: 0.545, rx: 0.185, ry: 0.175 },
+            fallbackRatio: 0.707,
+            sprite: null
+          },
+          {
+            id: "p5",
+            imgurId: "tTyNJWR",
+            quote: "洗乾淨啲樽先好拎去回收呀",
+            mascot: { cx: 0.720, cy: 0.330, rx: 0.175, ry: 0.115 },
+            fallbackRatio: 0.707,
+            sprite: null
+          },
+          {
+            id: "p6",
+            imgurId: "NRY1WiV",
+            quote: "攞膠樽嚟入樽機，可以退錢！",
+            mascot: { cx: 0.650, cy: 0.630, rx: 0.220, ry: 0.290 },
+            fallbackRatio: 1.0,
+            sprite: null
+          },
+          {
+            id: "p7",
+            imgurId: "71mFKVK",
+            quote: "紙包飲品盒都可以回收！",
+            mascot: { cx: 0.640, cy: 0.520, rx: 0.235, ry: 0.180 },
+            fallbackRatio: 0.707,
+            sprite: null
+          }
+        ];
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let active = false;
+        let rafId = null;
+        let lastTime = null;
+        let time = 0;
+
+        let spritesInitialized = false;
+        let order = [];
+        let currentIdx = 0;
+        let found = false;
+        let foundAge = 0;
+        let rePopAge = 99;
+        let missCount = 0;
+        let posterToken = 0;
+        let waitNextTimer = null;
+        let roundBannerTimer = null;
+        let posterRect = { x: 0, y: 0, w: 0, h: 0 };
+        let particles = [];
+        let tapRipples = [];
+
+        function shuffle(arr) {
+          const copy = arr.slice();
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          return copy;
+        }
+
+        function ensurePosterSprites() {
+          if (spritesInitialized) return;
+          spritesInitialized = true;
+          for (const p of POSTERS) {
+            p.sprite = loadImgurSprite(p.imgurId, 1200);
+          }
+        }
+
+        function playMascotFound() {
+          sfx.unlock();
+          sfx.playPattern("bw_found", [
+            { freq: 440, endFreq: 698.46, duration: 0.10, type: "triangle", volume: 0.24, delay: 0 },
+            { freq: 698.46, endFreq: 987.77, duration: 0.14, type: "sine", volume: 0.24, delay: 0.09 }
+          ]);
+        }
+
+        function playMissBoop() {
+          sfx.unlock();
+          sfx.playPattern("bw_miss", [{ freq: 310, endFreq: 210, duration: 0.14, type: "sine", volume: 0.14 }]);
+        }
+
+        function playNextWhoosh() {
+          sfx.unlock();
+          sfx.playPattern("bw_next", [{ freq: 523.25, endFreq: 783.99, duration: 0.12, type: "triangle", volume: 0.2 }]);
+        }
+
+        function playAllDone() {
+          sfx.unlock();
+          sfx.playPattern("bw_win", [
+            { freq: 523.25, duration: 0.20, type: "triangle", volume: 0.24, delay: 0 },
+            { freq: 659.25, duration: 0.20, type: "triangle", volume: 0.24, delay: 0.08 },
+            { freq: 783.99, duration: 0.20, type: "triangle", volume: 0.24, delay: 0.16 },
+            { freq: 1046.5, duration: 0.45, type: "sine", volume: 0.26, delay: 0.25 }
+          ]);
+        }
+
+        function getViewportSize() {
+          return vpTracker.refreshRect();
+        }
+
+        function getCanvasPos(e) {
+          return vpTracker.getPos(e);
+        }
+
+        function clearTimers() {
+          if (waitNextTimer) {
+            clearTimeout(waitNextTimer);
+            waitNextTimer = null;
+          }
+          if (roundBannerTimer) {
+            clearTimeout(roundBannerTimer);
+            roundBannerTimer = null;
+          }
+        }
+
+        function currentPoster() {
+          return order[currentIdx] || POSTERS[0];
+        }
+
+        function computePosterRect() {
+          const p = currentPoster();
+          const sp = p.sprite;
+          const aspect = sp && (sp.w || sp.img.naturalWidth) > 0
+            ? (sp.w || sp.img.naturalWidth) / (sp.h || sp.img.naturalHeight)
+            : p.fallbackRatio;
+
+          const topSafe = Math.max(148, height * 0.21);
+          const bottomSafe = Math.max(92, height * 0.14);
+          const maxW = Math.max(180, width - 36);
+          const maxH = Math.max(180, height - topSafe - bottomSafe);
+
+          let drawW = maxW;
+          let drawH = drawW / aspect;
+          if (drawH > maxH) {
+            drawH = maxH;
+            drawW = drawH * aspect;
+          }
+          posterRect = {
+            x: (width - drawW) * 0.5,
+            y: topSafe + (maxH - drawH) * 0.5,
+            w: drawW,
+            h: drawH
+          };
+        }
+
+        function computeLayout() {
+          const vp = getViewportSize();
+          if (vp.w <= 0 || vp.h <= 0) return;
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          width = vp.w;
+          height = vp.h;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          computePosterRect();
+        }
+
+        function updateHUD() {
+          const p = currentPoster();
+          if (!found) {
+            step1El.className = "step-pill active";
+            step2El.className = "step-pill";
+            promptBanner.style.borderColor = "#38bdf8";
+            if (promptIcon) promptIcon.textContent = "🔍";
+            promptText.textContent = `喺海報搵出「大嘥鬼」，點一點佢！ (${currentIdx + 1}/${order.length})`;
+          } else {
+            step1El.className = "step-pill done";
+            step2El.className = "step-pill active";
+            promptBanner.style.borderColor = "#f59e0b";
+            if (promptIcon) promptIcon.textContent = "💬";
+            promptText.textContent = `大嘥鬼：「${p.quote}」`;
+          }
+        }
+
+        function loadPoster(speakSearchPrompt = false) {
+          clearTimers();
+          posterToken++;
+          found = false;
+          foundAge = 0;
+          rePopAge = 99;
+          missCount = 0;
+          particles = [];
+          tapRipples = [];
+          nextBtn.classList.remove("visible");
+          roundBanner.classList.remove("visible");
+          computePosterRect();
+          updateHUD();
+          if (speakSearchPrompt) {
+            sfx.speak("喺海報入面搵出啡色嘅大嘥鬼，點一點佢啦！");
+          }
+        }
+
+        function startNewRound(speakPrompt = true) {
+          ensurePosterSprites();
+          order = shuffle(POSTERS);
+          currentIdx = 0;
+          computeLayout();
+          loadPoster(speakPrompt);
+        }
+
+        function spawnBurst(x, y, count, colors, speed = 220) {
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+            const spd = speed * (0.45 + Math.random() * 0.75);
+            particles.push({
+              x, y,
+              vx: Math.cos(angle) * spd,
+              vy: Math.sin(angle) * spd - 45,
+              size: 5 + Math.random() * 6,
+              color: colors[i % colors.length],
+              life: 0,
+              maxLife: 0.65 + Math.random() * 0.35
+            });
+          }
+        }
+
+        function getMascotScreenEllipse() {
+          const m = currentPoster().mascot;
+          return {
+            cx: posterRect.x + m.cx * posterRect.w,
+            cy: posterRect.y + m.cy * posterRect.h,
+            rx: m.rx * posterRect.w,
+            ry: m.ry * posterRect.h
+          };
+        }
+
+        function speakMascotPlayfully(poster, token, unlockNextAfter) {
+          sfx.speak(poster.quote, {
+            pitch: 1.42,
+            rate: 0.95,
+            onComplete: () => {
+              if (!unlockNextAfter || token !== posterToken || !active) return;
+              waitNextTimer = setTimeout(() => {
+                if (token !== posterToken || !active) return;
+                nextLabel.textContent = currentIdx >= order.length - 1 ? "完成全部" : "下一張";
+                nextBtn.classList.add("visible");
+              }, 2000);
+            }
+          });
+        }
+
+        function handleTap(pos) {
+          sfx.unlock();
+          const p = currentPoster();
+          const ell = getMascotScreenEllipse();
+          const hitRx = Math.max(ell.rx + 24, 48);
+          const hitRy = Math.max(ell.ry + 24, 48);
+          const dx = (pos.x - ell.cx) / hitRx;
+          const dy = (pos.y - ell.cy) / hitRy;
+          const insideMascot = dx * dx + dy * dy <= 1;
+
+          if (insideMascot) {
+            playMascotFound();
+            spawnBurst(ell.cx, ell.cy, 22, ["#facc15", "#f97316", "#22c55e", "#38bdf8", "#ffffff"], 240);
+            if (!found) {
+              found = true;
+              foundAge = 0;
+              rePopAge = 99;
+              missCount = 0;
+              updateHUD();
+              const tok = posterToken;
+              speakMascotPlayfully(p, tok, true);
+            } else {
+              // Allow replaying 大嘥鬼's playful voice + extra pop bounce when tapped again
+              rePopAge = 0;
+              const needUnlock = !nextBtn.classList.contains("visible");
+              if (needUnlock) clearTimers();
+              speakMascotPlayfully(p, posterToken, needUnlock);
+            }
+            return;
+          }
+
+          if (!found) {
+            missCount++;
+            tapRipples.push({ x: pos.x, y: pos.y, r: 8, life: 0, maxLife: 0.45 });
+            playMissBoop();
+          }
+        }
+
+        function advancePoster() {
+          if (!found || !nextBtn.classList.contains("visible")) return;
+          playNextWhoosh();
+          if (currentIdx < order.length - 1) {
+            currentIdx++;
+            loadPoster(false);
+          } else {
+            clearTimers();
+            posterToken++;
+            nextBtn.classList.remove("visible");
+            roundBanner.classList.add("visible");
+            playAllDone();
+            spawnBurst(width * 0.3, height * 0.4, 24, ["#facc15", "#f97316", "#22c55e", "#38bdf8"], 300);
+            spawnBurst(width * 0.7, height * 0.4, 24, ["#facc15", "#f97316", "#22c55e", "#38bdf8"], 300);
+            const tok = posterToken;
+            const startedAt = performance.now();
+            sfx.speak("好叻呀！你搵齊晒七張海報嘅大嘥鬼，仲學識晒減廢回收貼士啦！", {
+              pitch: 1.25,
+              rate: 0.94,
+              onComplete: () => {
+                if (!active || tok !== posterToken) return;
+                const elapsed = performance.now() - startedAt;
+                const delay = Math.max(1200, 2600 - elapsed);
+                roundBannerTimer = setTimeout(() => {
+                  if (!active || tok !== posterToken) return;
+                  roundBanner.classList.remove("visible");
+                  startNewRound(true);
+                }, delay);
+              }
+            });
+          }
+        }
+
+        if (window.PointerEvent) {
+          canvas.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            handleTap(getCanvasPos(e));
+          });
+          canvas.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
+        } else {
+          canvas.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            const t = e.changedTouches[0];
+            if (t) handleTap(getCanvasPos(t));
+          }, { passive: false });
+          canvas.addEventListener("mousedown", (e) => handleTap(getCanvasPos(e)));
+        }
+
+        nextBtn.addEventListener("click", () => {
+          sfx.unlock();
+          advancePoster();
+        });
+
+        cueBtn.addEventListener("click", () => {
+          sfx.unlock();
+          const p = currentPoster();
+          if (found) {
+            const needUnlock = !nextBtn.classList.contains("visible");
+            if (needUnlock) clearTimers();
+            speakMascotPlayfully(p, posterToken, needUnlock);
+          } else {
+            sfx.speak("喺海報入面搵出啡色嘅大嘥鬼，點一點佢啦！");
+          }
+        });
+
+        resetBtn.addEventListener("click", () => {
+          sfx.unlock();
+          startNewRound(true);
+        });
+
+        function update(dt) {
+          time += dt;
+
+          // Refit poster rectangle cleanly if image natural dimensions just finished loading
+          if (found) {
+            foundAge += dt;
+            if (rePopAge < 10) rePopAge += dt;
+          }
+          const sp = currentPoster().sprite;
+          if (sp && sp.ready && sp.w > 0) {
+            const expectedRatio = sp.w / sp.h;
+            const currentRatio = posterRect.h > 0 ? posterRect.w / posterRect.h : 0;
+            if (Math.abs(expectedRatio - currentRatio) > 0.02) {
+              computePosterRect();
+            }
+          }
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const pt = particles[i];
+            pt.life += dt;
+            pt.x += pt.vx * dt;
+            pt.y += pt.vy * dt;
+            pt.vy += 320 * dt;
+            if (pt.life >= pt.maxLife) particles.splice(i, 1);
+          }
+          for (let i = tapRipples.length - 1; i >= 0; i--) {
+            const rp = tapRipples[i];
+            rp.life += dt;
+            rp.r += 90 * dt;
+            if (rp.life >= rp.maxLife) tapRipples.splice(i, 1);
+          }
+        }
+
+        function drawPosterAndMascotHighlight() {
+          const bg = ctx.createLinearGradient(0, 0, 0, height);
+          bg.addColorStop(0, "#fef3c7");
+          bg.addColorStop(0.55, "#e0f2fe");
+          bg.addColorStop(1, "#dcfce7");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, width, height);
+
+          const p = currentPoster();
+          const sp = p.sprite;
+
+          // Poster backing frame + shadow
+          ctx.save();
+          ctx.fillStyle = "rgba(15, 23, 42, 0.16)";
+          roundRect(ctx, posterRect.x + 4, posterRect.y + 8, posterRect.w, posterRect.h, 16);
+          ctx.fill();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 8;
+          roundRect(ctx, posterRect.x, posterRect.y, posterRect.w, posterRect.h, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.save();
+          roundRect(ctx, posterRect.x, posterRect.y, posterRect.w, posterRect.h, 14);
+          ctx.clip();
+          if (sp && sp.ready && (sp.thumb || sp.img.naturalWidth > 0)) {
+            ctx.drawImage(sp.thumb || sp.img, posterRect.x, posterRect.y, posterRect.w, posterRect.h);
+          } else {
+            ctx.fillStyle = "#f1f5f9";
+            ctx.fillRect(posterRect.x, posterRect.y, posterRect.w, posterRect.h);
+            ctx.fillStyle = "#475569";
+            ctx.font = "900 22px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(sp && sp.failed ? "海報載入失敗，請檢查網絡" : "海報載入中⋯⋯", posterRect.x + posterRect.w * 0.5, posterRect.y + posterRect.h * 0.5);
+          }
+          ctx.restore();
+
+          // Floating & popping cutout highlight at Big Waster's original position (or gentle hint after 3 misses)
+          const ell = getMascotScreenEllipse();
+          if (found) {
+            const targetScale = Math.min(1.55, Math.max(1.28, 66 / Math.max(ell.rx, ell.ry)));
+            const tPop = Math.min(1, foundAge / 0.38);
+            const popEase = 1 + (targetScale - 1) * (1 - Math.pow(1 - tPop, 3)) + Math.sin(tPop * Math.PI) * 0.24;
+            const reBounce = rePopAge < 0.32 ? Math.sin((rePopAge / 0.32) * Math.PI) * 0.16 : 0;
+            const popScale = popEase + reBounce;
+            const settle = Math.min(1, foundAge / 0.25);
+            const floatY = -8 * settle + Math.sin(foundAge * 4.2) * 6 * settle;
+            const srcImg = sp && sp.ready ? (sp.thumb || (sp.img.naturalWidth > 0 ? sp.img : null)) : null;
+
+            ctx.save();
+            // Subtle backdrop veil over the rest of the poster so the popped mascot stands out cleanly
+            ctx.fillStyle = `rgba(15, 23, 42, ${0.26 * settle})`;
+            roundRect(ctx, posterRect.x, posterRect.y, posterRect.w, posterRect.h, 14);
+            ctx.fill();
+
+            // Soft floating shadow anchored below the original mascot position
+            const shadowFactor = Math.max(0.78, 1 - Math.max(0, -floatY) * 0.012);
+            ctx.fillStyle = `rgba(15, 23, 42, ${0.34 * settle})`;
+            ctx.beginPath();
+            ctx.ellipse(ell.cx, ell.cy + 14, (ell.rx + 4) * popScale * 0.92 * shadowFactor, (ell.ry + 4) * popScale * 0.92 * shadowFactor, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Transform around the mascot's original center so it pops & floats out in place
+            ctx.translate(ell.cx, ell.cy + floatY);
+            ctx.scale(popScale, popScale);
+            ctx.translate(-ell.cx, -ell.cy);
+
+            if (srcImg) {
+              ctx.save();
+              ctx.beginPath();
+              ctx.ellipse(ell.cx, ell.cy, ell.rx + 4, ell.ry + 4, 0, 0, Math.PI * 2);
+              ctx.clip();
+              ctx.drawImage(srcImg, posterRect.x, posterRect.y, posterRect.w, posterRect.h);
+              ctx.restore();
+            }
+
+            // Crisp glowing sticker rim around the popped mascot cutout
+            ctx.strokeStyle = "#facc15";
+            ctx.lineWidth = 7;
+            ctx.beginPath();
+            ctx.ellipse(ell.cx, ell.cy, ell.rx + 6, ell.ry + 6, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.ellipse(ell.cx, ell.cy, ell.rx + 3.5, ell.ry + 3.5, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+
+            // Playful "大嘥鬼！" badge floating with the popped mascot
+            const scaledRy = (ell.ry + 8) * popScale;
+            const rawTagY = ell.cy + floatY - scaledRy - 22;
+            const tagY = rawTagY > posterRect.y + 18 ? rawTagY : ell.cy + floatY + scaledRy + 24;
+            const tagW = 128;
+            const tagH = 34;
+            ctx.save();
+            ctx.fillStyle = "#facc15";
+            ctx.strokeStyle = "#ffffff";
+            ctx.lineWidth = 3.5;
+            roundRect(ctx, ell.cx - tagW * 0.5, tagY - tagH * 0.5, tagW, tagH, 17);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = "#7c2d12";
+            ctx.font = "900 18px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText("💬 大嘥鬼！", ell.cx, tagY + 1);
+            ctx.restore();
+          } else if (missCount >= 3) {
+            const hintAlpha = 0.25 + 0.3 * (0.5 + 0.5 * Math.sin(time * 5));
+            ctx.save();
+            ctx.strokeStyle = `rgba(245, 158, 11, ${hintAlpha})`;
+            ctx.lineWidth = 5;
+            ctx.setLineDash([10, 8]);
+            ctx.beginPath();
+            ctx.ellipse(ell.cx, ell.cy, ell.rx + 10, ell.ry + 10, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+
+        function drawFX() {
+          for (const rp of tapRipples) {
+            const a = Math.max(0, 1 - rp.life / rp.maxLife);
+            ctx.save();
+            ctx.strokeStyle = `rgba(245, 158, 11, ${a})`;
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+          for (const pt of particles) {
+            const a = Math.max(0, 1 - pt.life / pt.maxLife);
+            ctx.save();
+            ctx.globalAlpha = a;
+            ctx.fillStyle = pt.color;
+            drawStar(ctx, pt.x, pt.y, pt.size, pt.size * 0.45, 5);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        function render() {
+          ctx.clearRect(0, 0, width, height);
+          drawPosterAndMascotHighlight();
+          drawFX();
+        }
+
+        function loop(now) {
+          if (!active) return;
+          try {
+            if (vpTracker.isDirty() || width <= 0 || height <= 0) computeLayout();
+            if (lastTime !== null && now - lastTime < 13.5) {
+              rafId = requestAnimationFrame(loop);
+              return;
+            }
+            if (lastTime === null) lastTime = now;
+            const dt = Math.max(0, Math.min((now - lastTime) / 1000, 0.05));
+            lastTime = now;
+            if (width > 0 && height > 0) {
+              update(dt);
+              render();
+            }
+            rafId = requestAnimationFrame(loop);
+          } catch (err) {
+            showFatalError(err);
+          }
+        }
+
+        return {
+          start() {
+            active = true;
+            lastTime = null;
+            startNewRound(true);
+            rafId = requestAnimationFrame(loop);
+          },
+          stop() {
+            active = false;
+            posterToken++;
+            clearTimers();
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = null;
+            nextBtn.classList.remove("visible");
+            roundBanner.classList.remove("visible");
+            sfx.stopSpeech();
+          },
+          resize() {
+            vpTracker.markDirty();
+            if (active) computeLayout();
+          }
+        };
+      }
+
+      // =========================================================
+      // GAME 8: THEME 5 GBA PUZZLE & TRAVEL MODULE
+      // =========================================================
+      function createGbaGame() {
+        const canvas = document.getElementById("gba-canvas");
+        const ctx = canvas.getContext("2d");
+        const vpTracker = createViewportTracker(canvas);
+        const btnPuzzleMode = document.getElementById("gba-mode-puzzle");
+        const btnTravelMode = document.getElementById("gba-mode-travel");
+        const diffSwitch = document.getElementById("gba-diff-switch");
+        const btnDiffEasy = document.getElementById("gba-diff-easy");
+        const btnDiffHard = document.getElementById("gba-diff-hard");
+        const promptBanner = document.getElementById("gba-prompt-banner");
+        const promptIcon = document.getElementById("gba-prompt-icon");
+        const promptText = document.getElementById("gba-prompt-text");
+        const roundBanner = document.getElementById("gba-round-banner");
+        const cueBtn = document.getElementById("gba-cue-btn");
+        const resetBtn = document.getElementById("gba-reset-btn");
+
+        const MAP_ASPECT = 1.324;
+        const REGION_DEFS = [
+          {
+            id: "zq", name: "肇慶", hex: "#c1de3d", cx: 0.212, cy: 0.303,
+            spotImgurId: "UGB43tz", spotName: "七星巖", speakTitle: "肇慶七星巖",
+            spotDesc: "呢到有七座石灰岩山峰散落湖面，有「嶺南第一奇觀」的美譽。",
+            polys: [[[0.228,0],[0.251,0.004],[0.282,0.045],[0.276,0.093],[0.29,0.104],[0.295,0.132],[0.313,0.158],[0.33,0.158],[0.338,0.171],[0.333,0.203],[0.347,0.233],[0.346,0.253],[0.359,0.263],[0.354,0.289],[0.367,0.3],[0.37,0.317],[0.357,0.348],[0.357,0.363],[0.37,0.382],[0.37,0.402],[0.367,0.421],[0.352,0.425],[0.356,0.454],[0.367,0.475],[0.364,0.495],[0.347,0.501],[0.343,0.521],[0.325,0.538],[0.305,0.544],[0.302,0.559],[0.289,0.557],[0.276,0.577],[0.248,0.579],[0.235,0.549],[0.238,0.536],[0.227,0.527],[0.24,0.458],[0.222,0.462],[0.202,0.482],[0.192,0.473],[0.165,0.473],[0.155,0.46],[0.134,0.454],[0.088,0.449],[0.067,0.428],[0.051,0.393],[0.038,0.402],[0.023,0.389],[0.007,0.391],[0,0.382],[0.008,0.333],[0.028,0.311],[0.029,0.276],[0.051,0.263],[0.06,0.266],[0.072,0.246],[0.062,0.235],[0.07,0.205],[0.086,0.194],[0.095,0.203],[0.111,0.203],[0.111,0.177],[0.126,0.156],[0.131,0.16],[0.139,0.153],[0.137,0.127],[0.127,0.106],[0.126,0.06],[0.148,0.05],[0.17,0.073],[0.186,0.048],[0.207,0.073],[0.225,0.052],[0.222,0.009],[0.227,0.002]]]
+          },
+          {
+            id: "fs", name: "佛山", hex: "#d4dcff", cx: 0.393, cy: 0.498,
+            spotImgurId: "JQk8KEE", spotName: "祖廟", speakTitle: "佛山祖廟",
+            spotDesc: "呢到係全國重點文物保護單位，已經有超過一千年歷史。",
+            polys: [[[0.372,0.287],[0.393,0.298],[0.388,0.32],[0.403,0.335],[0.405,0.369],[0.416,0.374],[0.419,0.406],[0.427,0.415],[0.431,0.397],[0.44,0.391],[0.46,0.421],[0.454,0.473],[0.471,0.49],[0.471,0.51],[0.481,0.516],[0.476,0.544],[0.494,0.557],[0.498,0.577],[0.481,0.594],[0.467,0.592],[0.454,0.618],[0.45,0.639],[0.434,0.622],[0.426,0.575],[0.387,0.551],[0.372,0.564],[0.359,0.605],[0.336,0.607],[0.325,0.596],[0.318,0.609],[0.3,0.609],[0.282,0.6],[0.29,0.629],[0.276,0.609],[0.271,0.616],[0.279,0.637],[0.272,0.635],[0.271,0.622],[0.258,0.644],[0.256,0.641],[0.254,0.639],[0.266,0.62],[0.258,0.605],[0.254,0.577],[0.274,0.579],[0.289,0.559],[0.302,0.562],[0.307,0.544],[0.326,0.538],[0.346,0.516],[0.346,0.503],[0.356,0.503],[0.367,0.49],[0.354,0.425],[0.367,0.421],[0.372,0.4],[0.37,0.38],[0.359,0.367],[0.359,0.346],[0.372,0.324],[0.362,0.302],[0.37,0.289]]]
+          },
+          {
+            id: "gz", name: "廣州", hex: "#ff8dc6", cx: 0.542, cy: 0.372,
+            spotImgurId: "YiSUmH7", spotName: "廣州塔", speakTitle: "廣州廣州塔",
+            spotDesc: "登上廣州塔就可以欣賞到珠江景色。",
+            polys: [[[0.644,0.162],[0.666,0.166],[0.664,0.222],[0.618,0.259],[0.612,0.274],[0.622,0.305],[0.638,0.326],[0.656,0.328],[0.653,0.374],[0.628,0.382],[0.622,0.402],[0.628,0.413],[0.626,0.436],[0.618,0.454],[0.591,0.451],[0.555,0.462],[0.533,0.488],[0.546,0.531],[0.546,0.555],[0.56,0.577],[0.556,0.587],[0.568,0.596],[0.577,0.622],[0.571,0.646],[0.561,0.654],[0.542,0.618],[0.498,0.575],[0.494,0.555],[0.48,0.549],[0.483,0.516],[0.473,0.51],[0.473,0.49],[0.455,0.473],[0.462,0.421],[0.44,0.389],[0.429,0.397],[0.427,0.413],[0.421,0.406],[0.418,0.374],[0.406,0.369],[0.401,0.335],[0.436,0.315],[0.455,0.313],[0.457,0.311],[0.458,0.309],[0.454,0.3],[0.493,0.261],[0.499,0.235],[0.511,0.235],[0.525,0.248],[0.543,0.246],[0.555,0.259],[0.561,0.248],[0.56,0.218],[0.568,0.207],[0.577,0.205],[0.584,0.19],[0.595,0.19],[0.605,0.171],[0.643,0.164]]]
+          },
+          {
+            id: "hz", name: "惠州", hex: "#ffca05", cx: 0.781, cy: 0.413,
+            spotImgurId: "4wkUgAJ", spotName: "西湖", speakTitle: "惠州西湖",
+            spotDesc: "呢到有超過 1,600 年歷史，係國家重點風景名勝區。",
+            polys: [[[0.697,0.153],[0.705,0.16],[0.721,0.158],[0.741,0.186],[0.736,0.199],[0.739,0.227],[0.759,0.248],[0.778,0.248],[0.794,0.294],[0.825,0.317],[0.824,0.333],[0.812,0.348],[0.845,0.387],[0.848,0.419],[0.855,0.43],[0.863,0.428],[0.873,0.382],[0.881,0.371],[0.892,0.387],[0.94,0.359],[0.964,0.359],[1,0.408],[1,0.417],[0.971,0.447],[0.972,0.462],[0.959,0.479],[0.933,0.503],[0.92,0.499],[0.883,0.529],[0.884,0.553],[0.905,0.598],[0.881,0.624],[0.876,0.641],[0.879,0.65],[0.871,0.659],[0.865,0.644],[0.835,0.648],[0.83,0.641],[0.829,0.596],[0.835,0.579],[0.825,0.572],[0.794,0.59],[0.794,0.598],[0.777,0.62],[0.763,0.618],[0.762,0.605],[0.752,0.596],[0.757,0.585],[0.754,0.577],[0.742,0.579],[0.737,0.566],[0.718,0.575],[0.711,0.57],[0.715,0.533],[0.705,0.521],[0.705,0.501],[0.687,0.499],[0.688,0.482],[0.669,0.464],[0.653,0.469],[0.618,0.454],[0.628,0.423],[0.623,0.4],[0.631,0.378],[0.648,0.382],[0.653,0.376],[0.656,0.328],[0.639,0.326],[0.623,0.307],[0.613,0.276],[0.615,0.263],[0.666,0.22],[0.666,0.173],[0.661,0.166],[0.695,0.156]]]
+          },
+          {
+            id: "dg", name: "東莞", hex: "#379bed", cx: 0.624, cy: 0.524,
+            spotImgurId: "HD6n54v", spotName: "松山湖", speakTitle: "東莞松山湖",
+            spotDesc: "呢到係國家4A級旅遊景區，有好大片湖泊風景。",
+            polys: [[[0.589,0.454],[0.618,0.454],[0.653,0.469],[0.672,0.467],[0.69,0.484],[0.688,0.503],[0.706,0.505],[0.705,0.523],[0.713,0.531],[0.711,0.57],[0.7,0.579],[0.706,0.594],[0.698,0.616],[0.69,0.62],[0.687,0.611],[0.692,0.605],[0.685,0.596],[0.657,0.581],[0.639,0.555],[0.625,0.553],[0.591,0.598],[0.571,0.592],[0.555,0.57],[0.545,0.549],[0.535,0.486],[0.558,0.462],[0.587,0.456]]]
+          },
+          {
+            id: "sz", name: "深圳", hex: "#43dce8", cx: 0.688, cy: 0.624,
+            spotImgurId: "h3VPKl5", spotName: "鰲湖藝術村", speakTitle: "深圳鰲湖藝術村",
+            spotDesc: "呢到有好多藝術家喺到畫畫。",
+            polys: [[[0.625,0.555],[0.639,0.557],[0.657,0.583],[0.685,0.598],[0.692,0.618],[0.701,0.611],[0.708,0.594],[0.701,0.579],[0.711,0.566],[0.718,0.575],[0.736,0.566],[0.742,0.579],[0.755,0.581],[0.752,0.598],[0.76,0.603],[0.763,0.618],[0.798,0.613],[0.803,0.62],[0.783,0.644],[0.806,0.667],[0.773,0.693],[0.763,0.672],[0.765,0.654],[0.742,0.639],[0.701,0.663],[0.674,0.661],[0.657,0.672],[0.644,0.67],[0.636,0.685],[0.622,0.693],[0.615,0.676],[0.62,0.661],[0.589,0.609],[0.587,0.596],[0.623,0.557]]]
+          },
+          {
+            id: "jm", name: "江門", hex: "#009c61", cx: 0.326, cy: 0.748,
+            spotImgurId: "qv8X7Kl", spotName: "開平碉樓", speakTitle: "江門開平碉樓",
+            spotDesc: "呢到係以前啲人居住的地方。",
+            polys: [[[0.388,0.551],[0.424,0.572],[0.432,0.62],[0.45,0.637],[0.457,0.663],[0.471,0.676],[0.468,0.695],[0.473,0.706],[0.447,0.706],[0.455,0.724],[0.45,0.76],[0.423,0.788],[0.429,0.803],[0.409,0.821],[0.416,0.866],[0.406,0.881],[0.419,0.894],[0.409,0.903],[0.4,0.892],[0.382,0.903],[0.364,0.864],[0.346,0.877],[0.349,0.886],[0.344,0.892],[0.339,0.888],[0.313,0.933],[0.302,0.937],[0.266,0.909],[0.266,0.935],[0.248,0.952],[0.243,0.944],[0.254,0.907],[0.25,0.875],[0.219,0.847],[0.217,0.829],[0.204,0.827],[0.191,0.81],[0.176,0.812],[0.171,0.806],[0.175,0.782],[0.165,0.762],[0.178,0.749],[0.186,0.724],[0.199,0.726],[0.207,0.708],[0.22,0.7],[0.225,0.676],[0.24,0.665],[0.238,0.659],[0.25,0.652],[0.266,0.622],[0.272,0.635],[0.285,0.635],[0.279,0.6],[0.302,0.611],[0.316,0.611],[0.326,0.596],[0.336,0.607],[0.361,0.605],[0.372,0.564],[0.387,0.553]],[[0.361,0.92],[0.37,0.92],[0.375,0.933],[0.361,0.95],[0.359,0.996],[0.349,1],[0.336,0.981],[0.341,0.968],[0.33,0.957],[0.341,0.935],[0.343,0.937],[0.344,0.94],[0.359,0.922]],[[0.315,0.942],[0.325,0.948],[0.318,0.963],[0.323,0.972],[0.307,0.994],[0.302,0.987],[0.292,0.996],[0.285,0.989],[0.285,0.978],[0.313,0.944]]]
+          },
+          {
+            id: "zs", name: "中山", hex: "#c899ff", cx: 0.505, cy: 0.670,
+            spotImgurId: "BhALeAL", spotName: "岐江河", speakTitle: "中山岐江河",
+            spotDesc: "呢到係中山最受歡迎的散步與夜遊地方。",
+            polys: [[[0.498,0.579],[0.537,0.611],[0.563,0.654],[0.561,0.67],[0.55,0.683],[0.551,0.698],[0.527,0.706],[0.53,0.73],[0.524,0.741],[0.532,0.758],[0.512,0.786],[0.489,0.756],[0.475,0.719],[0.468,0.676],[0.455,0.659],[0.45,0.639],[0.467,0.594],[0.481,0.596],[0.496,0.581]]]
+          },
+          {
+            id: "zh", name: "珠海", hex: "#ffbdbd", cx: 0.478, cy: 0.790,
+            spotImgurId: "qeIarXD", spotName: "長隆海洋王國", speakTitle: "珠海長隆海洋王國",
+            spotDesc: "呢到有得睇海洋動物，仲有得玩好刺激的過山車。",
+            polys: [[[0.564,0.689],[0.573,0.7],[0.551,0.745],[0.556,0.765],[0.546,0.784],[0.542,0.769],[0.54,0.784],[0.546,0.79],[0.553,0.782],[0.561,0.79],[0.566,0.786],[0.582,0.801],[0.571,0.808],[0.56,0.793],[0.555,0.814],[0.548,0.788],[0.543,0.793],[0.548,0.806],[0.542,0.827],[0.529,0.827],[0.512,0.806],[0.511,0.832],[0.498,0.857],[0.481,0.851],[0.473,0.832],[0.465,0.855],[0.481,0.875],[0.467,0.894],[0.427,0.825],[0.432,0.806],[0.427,0.78],[0.449,0.765],[0.455,0.741],[0.455,0.721],[0.447,0.704],[0.471,0.708],[0.486,0.747],[0.512,0.784],[0.533,0.758],[0.525,0.741],[0.532,0.73],[0.529,0.706],[0.548,0.695],[0.553,0.706],[0.563,0.691]],[[0.633,0.728],[0.639,0.741],[0.649,0.737],[0.643,0.743],[0.636,0.743],[0.635,0.734],[0.626,0.737],[0.625,0.749],[0.612,0.767],[0.613,0.775],[0.631,0.773],[0.639,0.765],[0.654,0.771],[0.648,0.778],[0.641,0.769],[0.633,0.78],[0.623,0.775],[0.615,0.784],[0.61,0.778],[0.607,0.767],[0.623,0.745],[0.62,0.739],[0.631,0.73]],[[0.587,0.803],[0.595,0.816],[0.612,0.823],[0.597,0.827],[0.586,0.816],[0.586,0.806]],[[0.581,0.832],[0.599,0.849],[0.592,0.87],[0.584,0.879],[0.569,0.866],[0.574,0.855],[0.587,0.855],[0.574,0.84],[0.579,0.834]],[[0.445,0.886],[0.457,0.894],[0.45,0.903],[0.439,0.905],[0.434,0.898],[0.439,0.888],[0.431,0.879],[0.436,0.868],[0.44,0.862],[0.445,0.868],[0.437,0.886],[0.444,0.888]]]
+          },
+          {
+            id: "hk", name: "香港", hex: "#ff8387", cx: 0.681, cy: 0.718, callout: { x: 0.855, y: 0.775 },
+            spotImgurId: "b3Tb0Up", spotName: "天壇大佛", speakTitle: "香港天壇大佛",
+            spotDesc: "呢座係世界上最大的戶外佛像之一，寓意國泰民安、世界和平。",
+            polys: [[[0.715,0.65],[0.744,0.698],[0.739,0.717],[0.734,0.711],[0.728,0.726],[0.721,0.715],[0.718,0.721],[0.724,0.741],[0.715,0.762],[0.718,0.771],[0.703,0.778],[0.688,0.767],[0.69,0.78],[0.682,0.788],[0.672,0.756],[0.685,0.739],[0.669,0.73],[0.653,0.762],[0.657,0.769],[0.653,0.775],[0.633,0.767],[0.617,0.782],[0.608,0.771],[0.613,0.76],[0.617,0.765],[0.615,0.754],[0.626,0.732],[0.643,0.739],[0.654,0.728],[0.644,0.719],[0.635,0.726],[0.626,0.715],[0.63,0.695],[0.639,0.695],[0.639,0.687],[0.656,0.667],[0.701,0.663],[0.713,0.652]]]
+          },
+          {
+            id: "mo", name: "澳門", hex: "#ee4037", cx: 0.547, cy: 0.793, callout: { x: 0.690, y: 0.905 },
+            spotImgurId: "4vW9DPh", spotName: "大三巴牌坊", speakTitle: "澳門大三巴牌坊",
+            spotDesc: "呢到本來係一間大學的教堂，係澳門最出名的地標。",
+            polys: [[[0.542,0.767],[0.546,0.769],[0.545,0.769],[0.543,0.771],[0.545,0.778],[0.555,0.797],[0.551,0.803],[0.558,0.81],[0.553,0.816],[0.545,0.808],[0.542,0.797],[0.545,0.793],[0.537,0.782],[0.54,0.769]]]
+          }
+        ];
+
+        // Compute exact bounding box for each region's normalized polygons
+        for (const r of REGION_DEFS) {
+          let minX = 1, minY = 1, maxX = 0, maxY = 0;
+          for (const poly of r.polys) {
+            for (const pt of poly) {
+              if (pt[0] < minX) minX = pt[0];
+              if (pt[1] < minY) minY = pt[1];
+              if (pt[0] > maxX) maxX = pt[0];
+              if (pt[1] > maxY) maxY = pt[1];
+            }
+          }
+          r.bbox = { minX, minY, maxX, maxY, w: Math.max(0.02, maxX - minX), h: Math.max(0.02, maxY - minY) };
+          r.placed = false;
+          r.visited = false;
+          r.snapAnim = 0;
+          r.spotSprite = null;
+        }
+
+        let width = 0;
+        let height = 0;
+        let dpr = 1;
+        let active = false;
+        let rafId = null;
+        let lastTime = null;
+        let time = 0;
+
+        let mode = "puzzle"; // "puzzle" | "travel"
+        let diffMode = "hard"; // "easy" (tap single piece to fly) | "hard" (drag to match)
+        let spotsLoaded = false;
+        let gameToken = 0;
+        let isSpeakingLocked = false;
+        let roundTimer = null;
+
+        let mapCard = { x: 0, y: 0, w: 0, h: 0 };
+        let mapRect = { x: 0, y: 0, w: 0, h: 0 };
+        let trayArea = { x: 0, y: 0, w: 0, h: 0 };
+        let traySlots = [];
+        let queue = [];
+
+        let activePointerId = null;
+        let dragState = null; // { region, slotIdx, x, y, magnetActive, returning, returnFromX, returnFromY, returnT }
+        let flyState = null; // { region, ox0, oy0, s0, t }
+        let cueRegionId = null;
+        let cueTimer = 0;
+
+        let photobook = {
+          region: null,
+          state: "closed", // "closed" | "opening" | "open" | "closing"
+          anim: 0,
+          rect: { x: 0, y: 0, w: 0, h: 0 }
+        };
+
+        let particles = [];
+        let ripples = [];
+
+        function shuffle(arr) {
+          const copy = arr.slice();
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          return copy;
+        }
+
+        function ensureSpotSprites() {
+          if (spotsLoaded) return;
+          spotsLoaded = true;
+          for (const r of REGION_DEFS) {
+            r.spotSprite = loadImgurSprite(r.spotImgurId, 1000);
+          }
+        }
+
+        function playPickup() {
+          sfx.unlock();
+          sfx.playPattern("gba_pick", [{ freq: 440, endFreq: 554.37, duration: 0.08, type: "triangle", volume: 0.2 }]);
+        }
+
+        function playMagnet() {
+          const nowMs = performance.now();
+          if (nowMs - sfx.lastMagnetPing < 220) return;
+          sfx.lastMagnetPing = nowMs;
+          sfx.playPattern("gba_mag", [{ freq: 587.33, duration: 0.055, type: "sine", volume: 0.1 }]);
+        }
+
+        function playSnap(cnt) {
+          sfx.unlock();
+          const base = 440 + (cnt % 6) * 40;
+          sfx.playPattern("gba_snap_" + (cnt % 6), [
+            { freq: base, duration: 0.1, type: "triangle", volume: 0.22, delay: 0 },
+            { freq: base * 1.25, duration: 0.14, type: "sine", volume: 0.24, delay: 0.07 }
+          ]);
+        }
+
+        function playReturn() {
+          sfx.unlock();
+          sfx.playPattern("gba_ret", [{ freq: 290, endFreq: 200, duration: 0.14, type: "sine", volume: 0.14 }]);
+        }
+
+        function playOpenBook() {
+          sfx.unlock();
+          sfx.playPattern("gba_open", [
+            { freq: 523.25, endFreq: 783.99, duration: 0.16, type: "triangle", volume: 0.22 }
+          ]);
+        }
+
+        function playAbsorbBook() {
+          sfx.unlock();
+          sfx.playPattern("gba_absorb", [
+            { freq: 783.99, endFreq: 392, duration: 0.22, type: "sine", volume: 0.2 }
+          ]);
+        }
+
+        function playPuzzleWin() {
+          sfx.unlock();
+          sfx.playPattern("gba_win", [
+            { freq: 523.25, duration: 0.2, type: "triangle", volume: 0.24, delay: 0 },
+            { freq: 659.25, duration: 0.2, type: "triangle", volume: 0.24, delay: 0.09 },
+            { freq: 783.99, duration: 0.2, type: "triangle", volume: 0.24, delay: 0.18 },
+            { freq: 1046.5, duration: 0.45, type: "sine", volume: 0.26, delay: 0.28 }
+          ]);
+        }
+
+        function getViewportSize() {
+          return vpTracker.refreshRect();
+        }
+
+        function getCanvasPos(e) {
+          return vpTracker.getPos(e);
+        }
+
+        function clearTimers() {
+          if (roundTimer) {
+            clearTimeout(roundTimer);
+            roundTimer = null;
+          }
+        }
+
+        function computeLayout() {
+          const vp = getViewportSize();
+          if (vp.w <= 0 || vp.h <= 0) return;
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          width = vp.w;
+          height = vp.h;
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const topSafe = Math.max(158, height * 0.225);
+          const trayH = mode === "puzzle" ? Math.min(Math.max(height * 0.23, 122), 176) : 0;
+          const sidePad = Math.max(18, width * 0.035);
+
+          trayArea = {
+            x: sidePad,
+            y: height - trayH - 12,
+            w: width - sidePad * 2,
+            h: trayH
+          };
+
+          const availW = width - sidePad * 2;
+          const availH = Math.max(180, (mode === "puzzle" ? trayArea.y - 12 : height - 16) - topSafe);
+
+          let cardW = Math.min(availW, availH * 1.46);
+          let cardH = cardW / 1.46;
+          if (cardH > availH) {
+            cardH = availH;
+            cardW = cardH * 1.46;
+          }
+          mapCard = {
+            x: (width - cardW) * 0.5,
+            y: topSafe + (availH - cardH) * 0.5,
+            w: cardW,
+            h: cardH
+          };
+
+          const innerW = cardW * 0.86;
+          const innerH = cardH * 0.86;
+          let mW = innerW;
+          let mH = mW / MAP_ASPECT;
+          if (mH > innerH) {
+            mH = innerH;
+            mW = mH * MAP_ASPECT;
+          }
+          mapRect = {
+            x: mapCard.x + (cardW - mW) * 0.44,
+            y: mapCard.y + (cardH - mH) * 0.50,
+            w: mW,
+            h: mH
+          };
+
+          // Compute tray slots (1 big centered slot in Easy mode, 3 slots in Hard mode)
+          const gap = Math.max(12, width * 0.025);
+          const slotH = Math.max(82, trayH - 16);
+          if (diffMode === "easy") {
+            const slotW = Math.min(248, trayArea.w * 0.58);
+            const startX = (width - slotW) * 0.5;
+            const existing = traySlots[0] ? traySlots[0].region : null;
+            traySlots[0] = {
+              x: startX,
+              y: trayArea.y + 8,
+              w: slotW,
+              h: slotH,
+              cx: width * 0.5,
+              cy: trayArea.y + 8 + slotH * 0.5,
+              region: existing
+            };
+            for (let i = 1; i < 3; i++) {
+              traySlots[i] = { x: 0, y: 0, w: 0, h: 0, cx: 0, cy: 0, region: null };
+            }
+          } else {
+            const slotW = Math.min(188, (trayArea.w - gap * 4) / 3);
+            const startX = (width - (slotW * 3 + gap * 2)) * 0.5;
+            for (let i = 0; i < 3; i++) {
+              const existing = traySlots[i] ? traySlots[i].region : null;
+              traySlots[i] = {
+                x: startX + i * (slotW + gap),
+                y: trayArea.y + 8,
+                w: slotW,
+                h: slotH,
+                cx: startX + i * (slotW + gap) + slotW * 0.5,
+                cy: trayArea.y + 8 + slotH * 0.5,
+                region: existing
+              };
+            }
+          }
+
+          // Compute photobook target size
+          const pbMaxW = Math.min(width * 0.86, 620);
+          const pbMaxH = Math.min((height - topSafe - 24) * 0.94, 520);
+          photobook.rect = {
+            x: (width - pbMaxW) * 0.5,
+            y: topSafe + Math.max(8, (height - topSafe - 16 - pbMaxH) * 0.5),
+            w: pbMaxW,
+            h: pbMaxH
+          };
+        }
+
+        function updateHUD() {
+          btnPuzzleMode.classList.toggle("active", mode === "puzzle");
+          btnPuzzleMode.setAttribute("aria-selected", mode === "puzzle" ? "true" : "false");
+          btnTravelMode.classList.toggle("active", mode === "travel");
+          btnTravelMode.setAttribute("aria-selected", mode === "travel" ? "true" : "false");
+
+          diffSwitch.style.display = mode === "puzzle" ? "inline-flex" : "none";
+          btnDiffEasy.classList.toggle("active", diffMode === "easy");
+          btnDiffEasy.setAttribute("aria-selected", diffMode === "easy" ? "true" : "false");
+          btnDiffHard.classList.toggle("active", diffMode === "hard");
+          btnDiffHard.setAttribute("aria-selected", diffMode === "hard" ? "true" : "false");
+
+          if (mode === "puzzle") {
+            promptBanner.style.opacity = "1";
+            const placed = REGION_DEFS.filter((r) => r.placed).length;
+            promptIcon.textContent = isSpeakingLocked ? "🔊" : (diffMode === "easy" ? "⭐" : "🧩");
+            if (isSpeakingLocked) {
+              promptBanner.style.borderColor = "#f59e0b";
+              promptText.textContent = `讀緊城市名，聽完先可以繼續下一塊⋯ (${placed}/11)`;
+            } else if (diffMode === "easy") {
+              promptBanner.style.borderColor = "#f59e0b";
+              promptText.textContent = `點一點下面嘅顏色板塊，等佢飛去地圖正確位置！ (${placed}/11)`;
+            } else {
+              promptBanner.style.borderColor = "#38bdf8";
+              promptText.textContent = `把大灣區顏色板塊拖到地圖正確位置！ (${placed}/11)`;
+            }
+          } else {
+            const visited = REGION_DEFS.filter((r) => r.visited).length;
+            promptIcon.textContent = isSpeakingLocked ? "🔊" : "✈️";
+            if (photobook.region && photobook.state !== "closed") {
+              promptBanner.style.opacity = "0";
+              promptBanner.style.borderColor = "#22c55e";
+              promptText.textContent = isSpeakingLocked
+                ? `${photobook.region.speakTitle}⋯請聽完介紹`
+                : `${photobook.region.speakTitle}（再點一下收返入地圖）`;
+            } else {
+              promptBanner.style.opacity = "1";
+              promptBanner.style.borderColor = "#16a34a";
+              promptText.textContent = `旅遊模式：點一點地圖城市，打開風景相冊！ (已遊覽 ${visited}/11)`;
+            }
+          }
+        }
+
+        function refillTray() {
+          const count = diffMode === "easy" ? 1 : 3;
+          for (let i = 0; i < count; i++) {
+            if (!traySlots[i].region && queue.length > 0) {
+              traySlots[i].region = queue.shift();
+            }
+          }
+        }
+
+        function setDifficulty(newDiff) {
+          if (newDiff === diffMode) return;
+          sfx.stopSpeech();
+          isSpeakingLocked = false;
+          cueRegionId = null;
+          cueTimer = 0;
+
+          const putBack = [];
+          if (dragState && dragState.region && !dragState.region.placed) {
+            putBack.push(dragState.region);
+          }
+          if (flyState && flyState.region && !flyState.region.placed) {
+            putBack.push(flyState.region);
+          }
+          dragState = null;
+          flyState = null;
+          activePointerId = null;
+
+          for (const sl of traySlots) {
+            if (sl && sl.region && !sl.region.placed) {
+              putBack.push(sl.region);
+              sl.region = null;
+            }
+          }
+          queue = [...putBack, ...queue];
+          diffMode = newDiff;
+          computeLayout();
+          refillTray();
+          updateHUD();
+          sfx.speak(
+            diffMode === "easy"
+              ? "容易模式！點一點下面嘅顏色板塊，睇佢飛去地圖邊度啦！"
+              : "困難模式！把下面嘅顏色板塊拖上去地圖正確位置！"
+          );
+        }
+
+        function startPuzzleRound(speakPrompt = true) {
+          clearTimers();
+          gameToken++;
+          mode = "puzzle";
+          isSpeakingLocked = false;
+          dragState = null;
+          flyState = null;
+          activePointerId = null;
+          cueRegionId = null;
+          cueTimer = 0;
+          photobook.region = null;
+          photobook.state = "closed";
+          photobook.anim = 0;
+          particles = [];
+          ripples = [];
+          roundBanner.classList.remove("visible");
+
+          for (const r of REGION_DEFS) {
+            r.placed = false;
+            r.snapAnim = 0;
+          }
+          queue = shuffle(REGION_DEFS);
+          traySlots = [null, null, null].map(() => ({ x: 0, y: 0, w: 0, h: 0, cx: 0, cy: 0, region: null }));
+          computeLayout();
+          refillTray();
+          updateHUD();
+
+          if (speakPrompt) {
+            sfx.speak(
+              diffMode === "easy"
+                ? "我哋一齊拼出粵港澳大灣區地圖！點一點下面嘅顏色板塊啦！"
+                : "我哋一齊拼出粵港澳大灣區地圖！請將下面嘅顏色板塊拖上去正確位置啦！"
+            );
+          }
+        }
+
+        function switchMode(newMode, speakIntro = true) {
+          if (newMode === mode && !roundBanner.classList.contains("visible")) return;
+          clearTimers();
+          gameToken++;
+          sfx.stopSpeech();
+          isSpeakingLocked = false;
+          if (dragState && dragState.region && !dragState.region.placed) {
+            traySlots[dragState.slotIdx].region = dragState.region;
+          }
+          if (flyState && flyState.region && !flyState.region.placed) {
+            queue.unshift(flyState.region);
+          }
+          dragState = null;
+          flyState = null;
+          activePointerId = null;
+          cueRegionId = null;
+          cueTimer = 0;
+          photobook.region = null;
+          photobook.state = "closed";
+          photobook.anim = 0;
+          roundBanner.classList.remove("visible");
+
+          if (newMode === "puzzle") {
+            const allDone = REGION_DEFS.every((r) => r.placed);
+            if (allDone) {
+              startPuzzleRound(speakIntro);
+              return;
+            }
+            mode = "puzzle";
+            computeLayout();
+            refillTray();
+            updateHUD();
+            if (speakIntro) {
+              sfx.speak(diffMode === "easy" ? "拼圖容易模式！點一點板塊！" : "拼圖困難模式！把顏色板塊拖上去地圖正確位置！");
+            }
+          } else {
+            ensureSpotSprites();
+            mode = "travel";
+            computeLayout();
+            updateHUD();
+            if (speakIntro) sfx.speak("旅遊模式！點一點大灣區任何一個城市，睇下靚景同聽介紹啦！");
+          }
+        }
+
+        function regionTargetCenter(r) {
+          return {
+            x: mapRect.x + r.cx * mapRect.w,
+            y: mapRect.y + r.cy * mapRect.h
+          };
+        }
+
+        function regionLabelPos(r) {
+          const lp = r.callout || { x: r.cx, y: r.cy };
+          return {
+            x: mapRect.x + lp.x * mapRect.w,
+            y: mapRect.y + lp.y * mapRect.h
+          };
+        }
+
+        function pointInPoly(px, py, poly) {
+          let inside = false;
+          for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+            const xi = mapRect.x + poly[i][0] * mapRect.w;
+            const yi = mapRect.y + poly[i][1] * mapRect.h;
+            const xj = mapRect.x + poly[j][0] * mapRect.w;
+            const yj = mapRect.y + poly[j][1] * mapRect.h;
+            const intersect = ((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / ((yj - yi) || 1e-6) + xi);
+            if (intersect) inside = !inside;
+          }
+          return inside;
+        }
+
+        function hitRegionAt(pos) {
+          // Prioritize label callouts first for small territories (Macau, Hong Kong)
+          for (let i = REGION_DEFS.length - 1; i >= 0; i--) {
+            const r = REGION_DEFS[i];
+            if (r.callout) {
+              const lp = regionLabelPos(r);
+              if (Math.hypot(pos.x - lp.x, pos.y - lp.y) <= 36) return r;
+            }
+            const tc = regionTargetCenter(r);
+            if (r.id === "mo" && Math.hypot(pos.x - tc.x, pos.y - tc.y) <= 28) return r;
+          }
+          for (const r of REGION_DEFS) {
+            for (const poly of r.polys) {
+              if (pointInPoly(pos.x, pos.y, poly)) return r;
+            }
+          }
+          // Fallback soft radius around centers
+          let best = null, bestD = 32;
+          for (const r of REGION_DEFS) {
+            const tc = regionTargetCenter(r);
+            const d = Math.hypot(pos.x - tc.x, pos.y - tc.y);
+            if (d < bestD) { bestD = d; best = r; }
+          }
+          return best;
+        }
+
+        function spawnBurst(x, y, count, colors, speed = 220) {
+          for (let i = 0; i < count; i++) {
+            const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+            const spd = speed * (0.45 + Math.random() * 0.75);
+            particles.push({
+              x, y,
+              vx: Math.cos(angle) * spd,
+              vy: Math.sin(angle) * spd - 40,
+              size: 5 + Math.random() * 6,
+              color: colors[i % colors.length],
+              life: 0,
+              maxLife: 0.65 + Math.random() * 0.3
+            });
+          }
+        }
+
+        function snapDistance() {
+          return Math.max(50, mapRect.w * 0.095);
+        }
+
+        function getTrayPieceBoxTransform(r, sl) {
+          const bb = r.bbox;
+          const availW = sl.w * 0.76;
+          const availH = sl.h * 0.76;
+          const aspect = bb.w / bb.h;
+          let drawW = availW;
+          let drawH = drawW / aspect;
+          if (drawH > availH) {
+            drawH = availH;
+            drawW = drawH * aspect;
+          }
+          const s = drawW / bb.w;
+          const ox = sl.cx - (bb.minX + bb.w * 0.5) * s;
+          const oy = sl.cy - (bb.minY + bb.h * 0.5) * s;
+          return { s, ox, oy };
+        }
+
+        function completePieceMatch(r) {
+          const tc = regionTargetCenter(r);
+          r.placed = true;
+          r.snapAnim = 1;
+          dragState = null;
+          flyState = null;
+          activePointerId = null;
+          cueRegionId = null;
+          cueTimer = 0;
+
+          refillTray();
+          const placedCount = REGION_DEFS.filter((item) => item.placed).length;
+          playSnap(placedCount);
+          spawnBurst(tc.x, tc.y, 18, [r.hex, "#facc15", "#ffffff", "#22c55e"], 220);
+
+          isSpeakingLocked = true;
+          updateHUD();
+          const tok = gameToken;
+
+          sfx.speak(r.name, {
+            rate: 0.9,
+            pitch: 1.08,
+            onComplete: () => {
+              if (!active || tok !== gameToken || mode !== "puzzle") return;
+              isSpeakingLocked = false;
+              updateHUD();
+
+              if (placedCount === REGION_DEFS.length) {
+                isSpeakingLocked = true;
+                roundBanner.classList.add("visible");
+                playPuzzleWin();
+                spawnBurst(width * 0.3, height * 0.4, 24, ["#facc15", "#ff8dc6", "#43dce8", "#22c55e"], 310);
+                spawnBurst(width * 0.7, height * 0.4, 24, ["#facc15", "#c899ff", "#379bed", "#ffca05"], 310);
+                updateHUD();
+
+                const winStarted = performance.now();
+                sfx.speak("好叻呀！你完成咗粵港澳大灣區地圖拼圖啦！而家一齊進入旅遊模式，睇下大灣區各個城市嘅靚景啦！", {
+                  rate: 0.93,
+                  pitch: 1.12,
+                  onComplete: () => {
+                    if (!active || tok !== gameToken) return;
+                    const waitMs = Math.max(1200, 2600 - (performance.now() - winStarted));
+                    roundTimer = setTimeout(() => {
+                      if (!active || tok !== gameToken) return;
+                      roundBanner.classList.remove("visible");
+                      isSpeakingLocked = false;
+                      switchMode("travel", false);
+                    }, waitMs);
+                  }
+                });
+              }
+            }
+          });
+        }
+
+        function handlePointerStart(pos, pointerId) {
+          sfx.unlock();
+          if (isSpeakingLocked || flyState) return;
+
+          if (mode === "puzzle") {
+            if (diffMode === "easy") {
+              const sl = traySlots[0];
+              if (sl && sl.region && pos.x >= sl.x && pos.x <= sl.x + sl.w && pos.y >= sl.y && pos.y <= sl.y + sl.h) {
+                const picked = sl.region;
+                sl.region = null;
+                const tr = getTrayPieceBoxTransform(picked, sl);
+                cueRegionId = picked.id;
+                cueTimer = 1.6;
+                playPickup();
+                flyState = {
+                  region: picked,
+                  ox0: tr.ox,
+                  oy0: tr.oy,
+                  s0: tr.s,
+                  t: 0
+                };
+              }
+              return;
+            }
+
+            if (dragState) {
+              if (dragState.returning) {
+                traySlots[dragState.slotIdx].region = dragState.region;
+                dragState = null;
+              } else {
+                return;
+              }
+            }
+            for (let i = 0; i < traySlots.length; i++) {
+              const sl = traySlots[i];
+              if (!sl.region) continue;
+              if (pos.x >= sl.x && pos.x <= sl.x + sl.w && pos.y >= sl.y && pos.y <= sl.y + sl.h) {
+                const picked = sl.region;
+                sl.region = null;
+                activePointerId = pointerId;
+                dragState = {
+                  region: picked,
+                  slotIdx: i,
+                  x: pos.x,
+                  y: pos.y,
+                  magnetActive: false,
+                  returning: false,
+                  returnFromX: 0,
+                  returnFromY: 0,
+                  returnT: 0
+                };
+                cueRegionId = picked.id;
+                cueTimer = 1.6;
+                playPickup();
+                return;
+              }
+            }
+            return;
+          }
+
+          // Travel mode interaction
+          if (photobook.state === "closing") return;
+
+          if (photobook.state === "open" || (photobook.state === "opening" && photobook.anim >= 0.65)) {
+            // Tapping again collapses and absorbs the photobook back into that region
+            photobook.state = "closing";
+            if (photobook.anim <= 0 || photobook.anim > 1) photobook.anim = 1;
+            playAbsorbBook();
+            updateHUD();
+            return;
+          }
+          if (photobook.state === "opening") return;
+
+          if (photobook.state === "closed") {
+            const hit = hitRegionAt(pos);
+            if (!hit) return;
+            ensureSpotSprites();
+            photobook.region = hit;
+            photobook.state = "opening";
+            photobook.anim = 0;
+            isSpeakingLocked = true;
+            playOpenBook();
+            updateHUD();
+
+            const tok = gameToken;
+            sfx.speakSequence([hit.speakTitle, hit.spotDesc], {
+              rate: 0.9,
+              pitch: 1.06,
+              onComplete: () => {
+                if (!active || tok !== gameToken || mode !== "travel") return;
+                isSpeakingLocked = false;
+                updateHUD();
+              }
+            });
+          }
+        }
+
+        function handlePointerMove(pos, pointerId) {
+          if (mode !== "puzzle" || !dragState || dragState.returning || pointerId !== activePointerId) return;
+          dragState.x = pos.x;
+          dragState.y = pos.y;
+          const tc = regionTargetCenter(dragState.region);
+          const dist = Math.hypot(dragState.x - tc.x, dragState.y - tc.y);
+          dragState.magnetActive = dist <= snapDistance();
+          if (dragState.magnetActive) {
+            playMagnet();
+          }
+        }
+
+        function handlePointerEnd(pos, pointerId) {
+          if (mode !== "puzzle" || !dragState || dragState.returning || pointerId !== activePointerId) return;
+          activePointerId = null;
+          const r = dragState.region;
+          const tc = regionTargetCenter(r);
+          const dist = Math.hypot(dragState.x - tc.x, dragState.y - tc.y);
+          const insideTarget = r.polys.some((poly) => pointInPoly(dragState.x, dragState.y, poly));
+
+          if (dist <= snapDistance() || insideTarget) {
+            completePieceMatch(r);
+          } else {
+            dragState.returning = true;
+            dragState.returnFromX = dragState.x;
+            dragState.returnFromY = dragState.y;
+            dragState.returnT = 0;
+            playReturn();
+          }
+        }
+
+        if (window.PointerEvent) {
+          canvas.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+            handlePointerStart(getCanvasPos(e), e.pointerId);
+          });
+          canvas.addEventListener("pointermove", (e) => {
+            if (!dragState || e.pointerId !== activePointerId) return;
+            e.preventDefault();
+            handlePointerMove(getCanvasPos(e), e.pointerId);
+          });
+          canvas.addEventListener("pointerup", (e) => handlePointerEnd(getCanvasPos(e), e.pointerId));
+          canvas.addEventListener("pointercancel", (e) => handlePointerEnd(getCanvasPos(e), e.pointerId));
+          canvas.addEventListener("touchstart", (e) => e.preventDefault(), { passive: false });
+          canvas.addEventListener("touchmove", (e) => e.preventDefault(), { passive: false });
+        } else {
+          canvas.addEventListener("touchstart", (e) => {
+            e.preventDefault();
+            const t = e.changedTouches[0];
+            if (t) handlePointerStart(getCanvasPos(t), t.identifier);
+          }, { passive: false });
+          canvas.addEventListener("touchmove", (e) => {
+            e.preventDefault();
+            for (let i = 0; i < e.changedTouches.length; i++) {
+              const t = e.changedTouches[i];
+              if (t.identifier === activePointerId) {
+                handlePointerMove(getCanvasPos(t), t.identifier);
+                break;
+              }
+            }
+          }, { passive: false });
+          canvas.addEventListener("touchend", (e) => {
+            for (let i = 0; i < e.changedTouches.length; i++) {
+              const t = e.changedTouches[i];
+              handlePointerEnd(getCanvasPos(t), t.identifier);
+            }
+          });
+          canvas.addEventListener("mousedown", (e) => handlePointerStart(getCanvasPos(e), "mouse"));
+          window.addEventListener("mousemove", (e) => active && handlePointerMove(getCanvasPos(e), "mouse"));
+          window.addEventListener("mouseup", (e) => active && handlePointerEnd(getCanvasPos(e), "mouse"));
+        }
+
+        btnPuzzleMode.addEventListener("click", () => {
+          sfx.unlock();
+          switchMode("puzzle", true);
+        });
+        btnTravelMode.addEventListener("click", () => {
+          sfx.unlock();
+          switchMode("travel", true);
+        });
+        btnDiffEasy.addEventListener("click", () => {
+          sfx.unlock();
+          if (mode === "puzzle" && !isSpeakingLocked) setDifficulty("easy");
+        });
+        btnDiffHard.addEventListener("click", () => {
+          sfx.unlock();
+          if (mode === "puzzle" && !isSpeakingLocked) setDifficulty("hard");
+        });
+        cueBtn.addEventListener("click", () => {
+          sfx.unlock();
+          if (isSpeakingLocked) return;
+          if (mode === "puzzle") {
+            sfx.speak(
+              diffMode === "easy"
+                ? "請點一點下面嘅顏色板塊，等佢自動飛去地圖正確位置啦！"
+                : "請把下面嘅大灣區顏色板塊，拖到地圖相同形狀嘅位置啦！"
+            );
+          } else if (photobook.region && photobook.state === "open") {
+            isSpeakingLocked = true;
+            updateHUD();
+            const tok = gameToken;
+            sfx.speakSequence([photobook.region.speakTitle, photobook.region.spotDesc], {
+              rate: 0.9,
+              pitch: 1.06,
+              onComplete: () => {
+                if (!active || tok !== gameToken) return;
+                isSpeakingLocked = false;
+                updateHUD();
+              }
+            });
+          } else {
+            sfx.speak("點一點地圖任何一個大灣區城市，打開靚景相冊啦！");
+          }
+        });
+        resetBtn.addEventListener("click", () => {
+          sfx.unlock();
+          sfx.stopSpeech();
+          if (mode === "puzzle") {
+            startPuzzleRound(true);
+          } else {
+            for (const r of REGION_DEFS) r.visited = false;
+            photobook.region = null;
+            photobook.state = "closed";
+            photobook.anim = 0;
+            isSpeakingLocked = false;
+            updateHUD();
+            sfx.speak("重新游覽大灣區！點一點各個城市啦！");
+          }
+        });
+
+        function update(dt) {
+          time += dt;
+
+          if (cueTimer > 0) {
+            cueTimer = Math.max(0, cueTimer - dt);
+            if (cueTimer === 0) cueRegionId = null;
+          }
+
+          for (const r of REGION_DEFS) {
+            if (r.snapAnim > 0) r.snapAnim = Math.max(0, r.snapAnim - dt * 2.5);
+          }
+
+          if (flyState) {
+            flyState.t = Math.min(1, flyState.t + dt * 1.75);
+            if (Math.random() < 0.5) {
+              const u = flyState.t;
+              const ease = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+              const arcY = -Math.sin(u * Math.PI) * Math.min(72, height * 0.11);
+              const sl = traySlots[0];
+              const tc = regionTargetCenter(flyState.region);
+              const px = sl.cx + (tc.x - sl.cx) * ease + (Math.random() - 0.5) * 16;
+              const py = sl.cy + (tc.y - sl.cy) * ease + arcY + (Math.random() - 0.5) * 16;
+              particles.push({
+                x: px, y: py,
+                vx: (Math.random() - 0.5) * 40,
+                vy: -20 + Math.random() * 40,
+                size: 4 + Math.random() * 4,
+                color: flyState.region.hex,
+                life: 0,
+                maxLife: 0.4
+              });
+            }
+            if (flyState.t >= 1) {
+              const landed = flyState.region;
+              flyState = null;
+              completePieceMatch(landed);
+            }
+          }
+
+          if (dragState && dragState.returning) {
+            dragState.returnT = Math.min(1, dragState.returnT + dt * 4.5);
+            const sl = traySlots[dragState.slotIdx];
+            const ease = 1 - Math.pow(1 - dragState.returnT, 3);
+            dragState.x = dragState.returnFromX + (sl.cx - dragState.returnFromX) * ease;
+            dragState.y = dragState.returnFromY + (sl.cy - dragState.returnFromY) * ease;
+            if (dragState.returnT >= 1) {
+              sl.region = dragState.region;
+              dragState = null;
+            }
+          }
+
+          if (photobook.state === "opening") {
+            photobook.anim = Math.min(1, photobook.anim + dt * 3.2);
+            if (photobook.anim >= 1) {
+              photobook.state = "open";
+            }
+          } else if (photobook.state === "closing") {
+            photobook.anim = Math.max(0, photobook.anim - dt * 3.4);
+            if (photobook.anim <= 0) {
+              const r = photobook.region;
+              photobook.state = "closed";
+              photobook.region = null;
+              if (r) {
+                r.visited = true;
+                const tc = regionTargetCenter(r);
+                ripples.push({ x: tc.x, y: tc.y, r: 10, maxR: 58, color: r.hex, life: 0, maxLife: 0.55 });
+                spawnBurst(tc.x, tc.y, 14, [r.hex, "#ffffff", "#facc15"], 180);
+              }
+              updateHUD();
+            }
+          }
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.life += dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.vy += 320 * dt;
+            if (p.life >= p.maxLife) particles.splice(i, 1);
+          }
+          for (let i = ripples.length - 1; i >= 0; i--) {
+            const rp = ripples[i];
+            rp.life += dt;
+            rp.r += (rp.maxR - rp.r) * Math.min(1, dt * 8);
+            if (rp.life >= rp.maxLife) ripples.splice(i, 1);
+          }
+        }
+
+        function tracePolysNormalized(polys, originX, originY, w, h) {
+          for (const poly of polys) {
+            ctx.beginPath();
+            for (let i = 0; i < poly.length; i++) {
+              const px = originX + poly[i][0] * w;
+              const py = originY + poly[i][1] * h;
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+
+        function drawRegionLabel(r, showVisited = false) {
+          const tc = regionTargetCenter(r);
+          const lp = regionLabelPos(r);
+
+          ctx.save();
+          if (r.callout) {
+            ctx.strokeStyle = "#64748b";
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.moveTo(tc.x, tc.y);
+            ctx.lineTo(lp.x, lp.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            const pillW = Math.max(66, mapRect.w * 0.14);
+            const pillH = Math.max(24, mapRect.w * 0.052);
+            ctx.fillStyle = r.visited && showVisited ? "#ecfdf5" : "rgba(255,255,255,0.94)";
+            ctx.strokeStyle = r.hex;
+            ctx.lineWidth = 2.5;
+            roundRect(ctx, lp.x - pillW * 0.5, lp.y - pillH * 0.5, pillW, pillH, pillH * 0.5);
+            ctx.fill();
+            ctx.stroke();
+          }
+
+          const fs = Math.max(13, Math.round(mapRect.w * 0.036));
+          ctx.font = `900 ${fs}px sans-serif`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.lineJoin = "round";
+          const txt = showVisited && r.visited ? `${r.name} ✓` : r.name;
+          if (!r.callout) {
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.92)";
+            ctx.lineWidth = 4;
+            ctx.strokeText(txt, lp.x, lp.y);
+          }
+          ctx.fillStyle = "#0f172a";
+          ctx.fillText(txt, lp.x, lp.y);
+          ctx.restore();
+        }
+
+        function drawBackgroundAndMap() {
+          const bg = ctx.createLinearGradient(0, 0, 0, height);
+          bg.addColorStop(0, "#fef9c3");
+          bg.addColorStop(0.55, "#e0f2fe");
+          bg.addColorStop(1, "#dcfce7");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, width, height);
+
+          // Map board white card (like the m821j6G poster board)
+          ctx.save();
+          ctx.fillStyle = "rgba(15, 23, 42, 0.12)";
+          roundRect(ctx, mapCard.x + 4, mapCard.y + 7, mapCard.w, mapCard.h, 24);
+          ctx.fill();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 3;
+          roundRect(ctx, mapCard.x, mapCard.y, mapCard.w, mapCard.h, 24);
+          ctx.fill();
+          ctx.stroke();
+
+          // Map header tag
+          const tagW = Math.min(240, mapCard.w * 0.42);
+          const tagH = 30;
+          ctx.fillStyle = "#fb7185";
+          roundRect(ctx, mapCard.x + (mapCard.w - tagW) * 0.5, mapCard.y - 12, tagW, tagH, 15);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 16px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("粵港澳大灣區", mapCard.x + mapCard.w * 0.5, mapCard.y + 3);
+          ctx.restore();
+
+          // Draw map regions
+          const isPuzzle = mode === "puzzle";
+          for (const r of REGION_DEFS) {
+            const filled = !isPuzzle || r.placed;
+            ctx.save();
+            if (filled) {
+              const pulse = r.snapAnim > 0 ? 1 + Math.sin(r.snapAnim * Math.PI) * 0.06 : 1;
+              if (pulse !== 1) {
+                const tc = regionTargetCenter(r);
+                ctx.translate(tc.x, tc.y);
+                ctx.scale(pulse, pulse);
+                ctx.translate(-tc.x, -tc.y);
+              }
+              ctx.fillStyle = r.hex;
+              ctx.strokeStyle = "#ffffff";
+              ctx.lineWidth = 2.4;
+              tracePolysNormalized(r.polys, mapRect.x, mapRect.y, mapRect.w, mapRect.h);
+            } else {
+              const isTargetMagnet = dragState && dragState.magnetActive && dragState.region.id === r.id;
+              const isCue = cueTimer > 0 && cueRegionId === r.id;
+              const cueBlinkOn = isCue && Math.sin((1.6 - cueTimer) * 16) > -0.15;
+              if (isTargetMagnet) {
+                ctx.fillStyle = "rgba(250, 204, 21, 0.38)";
+                ctx.strokeStyle = "#f59e0b";
+                ctx.lineWidth = 3.4;
+              } else if (cueBlinkOn) {
+                ctx.fillStyle = "rgba(250, 204, 21, 0.45)";
+                ctx.strokeStyle = "#f59e0b";
+                ctx.lineWidth = 3.6;
+              } else if (isCue) {
+                ctx.fillStyle = "#fef9c3";
+                ctx.strokeStyle = "rgba(245, 158, 11, 0.45)";
+                ctx.lineWidth = 2.4;
+              } else {
+                ctx.fillStyle = "#f1f5f9";
+                ctx.strokeStyle = "#cbd5e1";
+                ctx.lineWidth = 1.8;
+              }
+              tracePolysNormalized(r.polys, mapRect.x, mapRect.y, mapRect.w, mapRect.h);
+              if (cueBlinkOn && (r.id === "mo" || r.id === "hk")) {
+                const tc = regionTargetCenter(r);
+                ctx.strokeStyle = "#f59e0b";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(tc.x, tc.y, r.id === "mo" ? 22 : 30, 0, Math.PI * 2);
+                ctx.stroke();
+              }
+            }
+            ctx.restore();
+          }
+
+          // Labels appear ONLY when placed (Puzzle mode) or always (Travel mode)
+          for (const r of REGION_DEFS) {
+            if (!isPuzzle || r.placed) {
+              drawRegionLabel(r, !isPuzzle);
+            }
+          }
+        }
+
+        function drawPuzzleTrayAndDrag() {
+          if (mode !== "puzzle") return;
+
+          // Tray backing
+          ctx.save();
+          ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 3;
+          roundRect(ctx, trayArea.x, trayArea.y, trayArea.w, trayArea.h, 22);
+          ctx.fill();
+          ctx.stroke();
+
+          const slotCount = diffMode === "easy" ? 1 : 3;
+          for (let idx = 0; idx < slotCount; idx++) {
+            const sl = traySlots[idx];
+            if (!sl) continue;
+            ctx.fillStyle = "#ffffff";
+            ctx.strokeStyle = sl.region ? (diffMode === "easy" ? "#f59e0b" : "#94a3b8") : "#e2e8f0";
+            ctx.lineWidth = sl.region && diffMode === "easy" ? 3.5 : 2.5;
+            roundRect(ctx, sl.x, sl.y, sl.w, sl.h, 16);
+            ctx.fill();
+            ctx.stroke();
+
+            if (sl.region) {
+              const r = sl.region;
+              const tr = getTrayPieceBoxTransform(r, sl);
+
+              ctx.save();
+              ctx.fillStyle = r.hex;
+              ctx.strokeStyle = "#334155";
+              ctx.lineWidth = 2;
+              tracePolysNormalized(r.polys, tr.ox, tr.oy, tr.s, tr.s);
+              ctx.restore();
+
+              if (diffMode === "easy" && !flyState && !isSpeakingLocked) {
+                ctx.save();
+                ctx.font = "26px sans-serif";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText("👆", sl.x + sl.w - 28, sl.y + sl.h - 24 + Math.sin(time * 5) * -4);
+                ctx.restore();
+              }
+            }
+          }
+
+          // Easy-mode flying piece smoothly arcing from tray onto its exact map target
+          if (flyState) {
+            const r = flyState.region;
+            const u = flyState.t;
+            const ease = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+            const arcY = -Math.sin(u * Math.PI) * Math.min(72, height * 0.11);
+            const curW = flyState.s0 + (mapRect.w - flyState.s0) * ease;
+            const curH = flyState.s0 + (mapRect.h - flyState.s0) * ease;
+            const curOx = flyState.ox0 + (mapRect.x - flyState.ox0) * ease;
+            const curOy = flyState.oy0 + (mapRect.y - flyState.oy0) * ease + arcY;
+
+            ctx.save();
+            ctx.fillStyle = r.hex;
+            ctx.strokeStyle = "#f59e0b";
+            ctx.lineWidth = 3;
+            tracePolysNormalized(r.polys, curOx, curOy, curW, curH);
+            ctx.restore();
+          }
+
+          // Active dragged piece (shape + colour only, with slight magnetic snap assist)
+          if (dragState) {
+            const r = dragState.region;
+            const tc = regionTargetCenter(r);
+            let drawCx = dragState.x;
+            let drawCy = dragState.y;
+            if (dragState.magnetActive && !dragState.returning) {
+              drawCx += (tc.x - dragState.x) * 0.65;
+              drawCy += (tc.y - dragState.y) * 0.65;
+            }
+            const zoomBoost = r.id === "mo" && !dragState.magnetActive ? 2.1 : 1.04;
+            const pieceW = mapRect.w * zoomBoost;
+            const pieceH = mapRect.h * zoomBoost;
+            const ox = drawCx - r.cx * pieceW;
+            const oy = drawCy - r.cy * pieceH;
+
+            ctx.save();
+            // Soft visibility ring for tiny territories while dragging
+            if (r.id === "mo" || r.id === "hk") {
+              ctx.fillStyle = "rgba(255, 255, 255, 0.5)";
+              ctx.strokeStyle = dragState.magnetActive ? "#f59e0b" : r.hex;
+              ctx.lineWidth = 3;
+              ctx.beginPath();
+              ctx.arc(drawCx, drawCy, 28, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.stroke();
+            }
+            ctx.fillStyle = r.hex;
+            ctx.strokeStyle = dragState.magnetActive ? "#f59e0b" : "#0f172a";
+            ctx.lineWidth = 3;
+            tracePolysNormalized(r.polys, ox, oy, pieceW, pieceH);
+            ctx.restore();
+          }
+          ctx.restore();
+        }
+
+        function wrapTextLines(text, maxWidth, font) {
+          ctx.font = font;
+          const lines = [];
+          let line = "";
+          for (const ch of text) {
+            const test = line + ch;
+            if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+              lines.push(line);
+              line = ch;
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+          return lines;
+        }
+
+        function drawPhotobook() {
+          if (mode !== "travel" || !photobook.region || photobook.state === "closed") return;
+          const r = photobook.region;
+          const tc = regionTargetCenter(r);
+          const t = photobook.anim;
+          const ease = photobook.state === "opening"
+            ? 1 - Math.pow(1 - t, 3)
+            : t * t * t;
+
+          const sp = r.spotSprite;
+          const hasImg = sp && sp.ready && (sp.thumb || sp.img.naturalWidth > 0);
+          const src = hasImg ? (sp.thumb || sp.img) : null;
+          const iw = hasImg ? (sp.w || sp.img.naturalWidth) : 1600;
+          const ih = hasImg ? (sp.h || sp.img.naturalHeight) : 1000;
+
+          // Adapt full-screen photobook frame to the original aspect ratio of the picture
+          const topY = Math.max(76, height * 0.11);
+          const availW = Math.max(240, width - 24);
+          const availH = Math.max(240, height - topY - 12);
+
+          const padLeft = 24;
+          const padRight = 16;
+          const padTop = 14;
+          const descFont = `700 ${Math.max(15, Math.min(20, Math.round(height * 0.025)))}px sans-serif`;
+          const lineStep = Math.max(22, Math.round(height * 0.032));
+          const pillH = 32;
+
+          // Pass 1: approximate photo width to measure wrapped caption lines accurately
+          const approxCapH = 34 + lineStep * 2 + pillH + 22;
+          const maxImgW = Math.max(160, availW - padLeft - padRight);
+          const approxFit = Math.min(maxImgW / iw, Math.max(140, availH - padTop - approxCapH) / ih);
+          const minCardW = Math.min(availW, 480);
+          const estCardW = Math.max(iw * approxFit + padLeft + padRight, minCardW);
+          const lines = wrapTextLines(r.spotDesc, estCardW - padLeft - padRight - 16, descFont);
+
+          // Pass 2: exact caption & photo fit at original aspect ratio (no cropping or clipped lines)
+          const captionH = 36 + lines.length * lineStep + pillH + 22;
+          const maxImgH = Math.max(140, availH - padTop - captionH);
+          const fitScale = Math.min(maxImgW / iw, maxImgH / ih);
+          const imgW = Math.max(160, iw * fitScale);
+          const imgH = Math.max(140, ih * fitScale);
+
+          const w = Math.max(imgW + padLeft + padRight, minCardW);
+          const h = padTop + imgH + captionH;
+          const targetCx = width * 0.5;
+          const targetCy = topY + availH * 0.5;
+
+          const curCx = tc.x + (targetCx - tc.x) * ease;
+          const curCy = tc.y + (targetCy - tc.y) * ease;
+          const curScale = 0.08 + 0.92 * ease;
+
+          ctx.save();
+          // Full-screen dark cinema backdrop behind the expanded picture
+          ctx.fillStyle = `rgba(15, 23, 42, ${0.84 * ease})`;
+          ctx.fillRect(0, 0, width, height);
+
+          ctx.translate(curCx, curCy);
+          ctx.scale(curScale, curScale);
+          ctx.globalAlpha = Math.max(0, Math.min(1, ease * 1.15));
+
+          const x0 = -w * 0.5;
+          const y0 = -h * 0.5;
+
+          // Photobook album frame + shadow + colour spine strip
+          ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+          roundRect(ctx, x0 + 6, y0 + 10, w, h, 22);
+          ctx.fill();
+
+          ctx.fillStyle = "#fffbeb";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 5;
+          roundRect(ctx, x0, y0, w, h, 22);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.save();
+          roundRect(ctx, x0, y0, w, h, 22);
+          ctx.clip();
+          ctx.fillStyle = r.hex;
+          ctx.fillRect(x0, y0, 14, h);
+          ctx.restore();
+
+          // Photo centered cleanly at its exact original aspect ratio (no cropping)
+          const imgX = -imgW * 0.5 + (padLeft - padRight) * 0.5;
+          const imgY = y0 + padTop;
+
+          ctx.save();
+          roundRect(ctx, imgX, imgY, imgW, imgH, 14);
+          ctx.clip();
+          if (src) {
+            ctx.drawImage(src, imgX, imgY, imgW, imgH);
+          } else {
+            ctx.fillStyle = "#f1f5f9";
+            ctx.fillRect(imgX, imgY, imgW, imgH);
+            ctx.fillStyle = "#475569";
+            ctx.font = "900 20px sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(sp && sp.failed ? "風景相片載入失敗" : "風景相片載入中⋯⋯", imgX + imgW * 0.5, imgY + imgH * 0.5);
+          }
+          ctx.restore();
+
+          ctx.strokeStyle = "#e2e8f0";
+          ctx.lineWidth = 2.5;
+          roundRect(ctx, imgX, imgY, imgW, imgH, 14);
+          ctx.stroke();
+
+          // Spot Name right below the picture
+          const centerOffset = (padLeft - padRight) * 0.5;
+          const titleY = imgY + imgH + 24;
+          ctx.textBaseline = "middle";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#0f172a";
+          ctx.font = `900 ${Math.max(20, Math.min(28, Math.round(height * 0.036)))}px sans-serif`;
+          ctx.fillText(`📍 ${r.name} · ${r.spotName}`, centerOffset, titleY);
+
+          // Description lines below spot name
+          const finalLines = wrapTextLines(r.spotDesc, w - padLeft - padRight - 16, descFont);
+          ctx.font = descFont;
+          ctx.fillStyle = "#334155";
+          finalLines.forEach((ln, idx) => {
+            ctx.fillText(ln, centerOffset, titleY + 30 + idx * lineStep);
+          });
+
+          // Bottom action hint pill
+          const pillW = Math.min(280, w * 0.78);
+          const pillY = y0 + h - pillH - 12;
+          ctx.fillStyle = isSpeakingLocked ? "#fef3c7" : "#dcfce7";
+          ctx.strokeStyle = isSpeakingLocked ? "#f59e0b" : "#16a34a";
+          ctx.lineWidth = 2.5;
+          roundRect(ctx, centerOffset - pillW * 0.5, pillY, pillW, pillH, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = isSpeakingLocked ? "#92400e" : "#14532d";
+          ctx.font = "900 15px sans-serif";
+          ctx.fillText(isSpeakingLocked ? "🔊 介紹緊⋯請聽完先" : "👆 再點一下收返入地圖", centerOffset, pillY + pillH * 0.52);
+
+          ctx.restore();
+        }
+
+        function drawFX() {
+          for (const rp of ripples) {
+            const a = Math.max(0, 1 - rp.life / rp.maxLife);
+            ctx.save();
+            ctx.globalAlpha = a;
+            ctx.strokeStyle = rp.color;
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+          }
+          for (const p of particles) {
+            const a = Math.max(0, 1 - p.life / p.maxLife);
+            ctx.save();
+            ctx.globalAlpha = a;
+            ctx.fillStyle = p.color;
+            drawStar(ctx, p.x, p.y, p.size, p.size * 0.45, 5);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+
+        function render() {
+          ctx.clearRect(0, 0, width, height);
+          drawBackgroundAndMap();
+          drawPuzzleTrayAndDrag();
+          drawPhotobook();
+          drawFX();
+        }
+
+        function loop(now) {
+          if (!active) return;
+          try {
+            if (vpTracker.isDirty() || width <= 0 || height <= 0) computeLayout();
+            if (lastTime !== null && now - lastTime < 13.5) {
+              rafId = requestAnimationFrame(loop);
+              return;
+            }
+            if (lastTime === null) lastTime = now;
+            const dt = Math.max(0, Math.min((now - lastTime) / 1000, 0.05));
+            lastTime = now;
+            if (width > 0 && height > 0) {
+              update(dt);
+              render();
+            }
+            rafId = requestAnimationFrame(loop);
+          } catch (err) {
+            showFatalError(err);
+          }
+        }
+
+        return {
+          start() {
+            active = true;
+            lastTime = null;
+            startPuzzleRound(true);
+            rafId = requestAnimationFrame(loop);
+          },
+          stop() {
+            active = false;
+            gameToken++;
+            clearTimers();
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = null;
+            roundBanner.classList.remove("visible");
+            sfx.stopSpeech();
+          },
+          resize() {
+            vpTracker.markDirty();
+            if (active) computeLayout();
+          }
+        };
+      }
+
+      // =========================================================
       // CURRICULUM THEMES & APP NAVIGATION CONTROLLER
       // =========================================================
       const THEMES = [
@@ -7379,7 +9737,7 @@
           title: "低碳轉型2：零廢堆填",
           icon: "♻️",
           iconBg: "#dcfce7",
-          voiceIntro: "主題四：低碳轉型二，零廢堆填！快啲撳下面嘅小遊戲，一齊學三色分類回收啦！",
+          voiceIntro: "主題四：低碳轉型二，零廢堆填！快啲揀三色分類回收，或者同大嘥鬼一齊學減廢貼士啦！",
           games: [
             {
               key: "recycle",
@@ -7387,6 +9745,14 @@
               art: ["🔵", "🟡", "🟤"],
               title: "1. 零廢三色分類",
               desc: "將廢紙放入藍色箱、金屬放入黃色箱、塑膠樽放入啡色箱，一起實現零廢堆填！"
+            },
+            {
+              key: "bw",
+              cardClass: "bw-card",
+              imgurId: "rKW3ix2",
+              art: ["👾", "💬", "♻️"],
+              title: "2. 大嘥鬼講乜嘢？",
+              desc: "喺海報搵出「大嘥鬼」，點一點佢就會發光，同你用有趣語氣講減廢回收貼士！"
             }
           ]
         },
@@ -7396,8 +9762,17 @@
           title: "粵港澳大灣區",
           icon: "🌉",
           iconBg: "#fef3c7",
-          voiceIntro: "主題五：粵港澳大灣區。本主題嘅小遊戲好快會推出呀！",
-          games: []
+          voiceIntro: "主題五：粵港澳大灣區！快啲玩大灣區拼圖同旅遊探索，認識十一個大灣區城市啦！",
+          games: [
+            {
+              key: "gba",
+              cardClass: "gba-card",
+              imgurId: "m821j6G",
+              art: ["🧩", "🗺️", "✈️"],
+              title: "1. 大灣區拼圖與旅遊",
+              desc: "先拼出大灣區十一個城市地圖，再進入旅遊模式點按城市打開風景相冊！"
+            }
+          ]
         },
         {
           id: "theme-6",
@@ -7428,6 +9803,8 @@
         const ktScreen = document.getElementById("kt-screen");
         const hskScreen = document.getElementById("hsk-screen");
         const recycleScreen = document.getElementById("recycle-screen");
+        const bwScreen = document.getElementById("bw-screen");
+        const gbaScreen = document.getElementById("gba-screen");
 
         const themesGrid = document.getElementById("themes-grid");
         const themeHeroBadge = document.getElementById("theme-hero-badge");
@@ -7440,6 +9817,8 @@
         const ktGame = createKaiTakGame();
         const hskGame = createHskGame();
         const recycleGame = createRecycleGame();
+        const bwGame = createBigWasterGame();
+        const gbaGame = createGbaGame();
         let currentScreen = "home";
         let activeTheme = THEMES[2];
 
@@ -7450,6 +9829,8 @@
           ktGame.stop();
           hskGame.stop();
           recycleGame.stop();
+          bwGame.stop();
+          gbaGame.stop();
 
           homeScreen.classList.remove("active");
           themeScreen.classList.remove("active");
@@ -7459,6 +9840,8 @@
           ktScreen.classList.remove("active");
           hskScreen.classList.remove("active");
           recycleScreen.classList.remove("active");
+          bwScreen.classList.remove("active");
+          gbaScreen.classList.remove("active");
           currentScreen = name;
 
           if (name === "home") {
@@ -7483,6 +9866,12 @@
           } else if (name === "recycle") {
             recycleScreen.classList.add("active");
             recycleGame.start();
+          } else if (name === "bw") {
+            bwScreen.classList.add("active");
+            bwGame.start();
+          } else if (name === "gba") {
+            gbaScreen.classList.add("active");
+            gbaGame.start();
           }
         }
 
@@ -7641,6 +10030,8 @@
         document.getElementById("kt-home-btn").addEventListener("click", () => openTheme(THEMES[1], false));
         document.getElementById("hsk-home-btn").addEventListener("click", () => openTheme(THEMES[1], false));
         document.getElementById("recycle-home-btn").addEventListener("click", () => openTheme(THEMES[3], false));
+        document.getElementById("bw-home-btn").addEventListener("click", () => openTheme(THEMES[3], false));
+        document.getElementById("gba-home-btn").addEventListener("click", () => openTheme(THEMES[4], false));
 
         window.addEventListener("resize", () => {
           if (currentScreen === "ev") evGame.resize();
@@ -7649,6 +10040,8 @@
           else if (currentScreen === "kt") ktGame.resize();
           else if (currentScreen === "hsk") hskGame.resize();
           else if (currentScreen === "recycle") recycleGame.resize();
+          else if (currentScreen === "bw") bwGame.resize();
+          else if (currentScreen === "gba") gbaGame.resize();
         });
         window.addEventListener("orientationchange", () => {
           setTimeout(() => {
@@ -7658,6 +10051,8 @@
             else if (currentScreen === "kt") ktGame.resize();
             else if (currentScreen === "hsk") hskGame.resize();
             else if (currentScreen === "recycle") recycleGame.resize();
+            else if (currentScreen === "bw") bwGame.resize();
+            else if (currentScreen === "gba") gbaGame.resize();
           }, 120);
         });
       } catch (err) {
