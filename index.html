@@ -1807,22 +1807,25 @@
         }
         function playMagnetPulse(progress) {
           const nowMs = performance.now();
-          if (nowMs - sfx.lastMagnetPing < 180) return;
+          if (nowMs - sfx.lastMagnetPing < 110) return;
           sfx.lastMagnetPing = nowMs;
-          const bucket = Math.min(4, Math.floor(progress * 5));
-          const freq = 320 + bucket * 55;
-          sfx.playPattern("ev_mag_" + bucket, [{ freq, duration: 0.06, type: "sine", volume: 0.1 }]);
+          const bucket = Math.min(5, Math.floor(progress * 6));
+          const freq = 330 + bucket * 65;
+          sfx.playPattern("ev_mag_" + bucket, [
+            { freq, endFreq: freq * 1.12, duration: 0.07, type: "triangle", volume: 0.22, delay: 0 }
+          ]);
         }
         function playRetract() {
-          sfx.playPattern("ev_retract", [{ freq: 340, endFreq: 180, duration: 0.18, type: "sine", volume: 0.16 }]);
+          sfx.playPattern("ev_retract", [{ freq: 340, endFreq: 180, duration: 0.18, type: "sine", volume: 0.18 }]);
         }
         function playPlugSnap() {
           sfx.unlock();
           sfx.playPattern("ev_snap", [
-            { freq: 180, endFreq: 90, duration: 0.08, type: "square", volume: 0.18, delay: 0 },
-            { freq: 523.25, duration: 0.16, type: "triangle", volume: 0.25, delay: 0.03 },
-            { freq: 659.25, duration: 0.18, type: "triangle", volume: 0.25, delay: 0.1 },
-            { freq: 783.99, duration: 0.26, type: "sine", volume: 0.28, delay: 0.17 }
+            { freq: 220, endFreq: 110, duration: 0.08, type: "square", volume: 0.2, delay: 0 },
+            { freq: 523.25, duration: 0.16, type: "triangle", volume: 0.28, delay: 0.03 },
+            { freq: 659.25, duration: 0.18, type: "triangle", volume: 0.28, delay: 0.09 },
+            { freq: 783.99, duration: 0.20, type: "triangle", volume: 0.28, delay: 0.15 },
+            { freq: 1046.5, duration: 0.30, type: "sine", volume: 0.30, delay: 0.22 }
           ]);
         }
         function playChargeTap(stepIndex) {
@@ -1830,19 +1833,19 @@
           const scale = [523.25, 587.33, 659.25, 783.99, 1046.5];
           const baseFreq = scale[Math.min(stepIndex - 1, scale.length - 1)] || 523.25;
           sfx.playPattern("ev_tap_" + stepIndex, [
-            { freq: baseFreq * 0.5, endFreq: baseFreq, duration: 0.12, type: "sawtooth", volume: 0.11, delay: 0 },
-            { freq: baseFreq, duration: 0.22, type: "triangle", volume: 0.28, delay: 0.02 },
-            { freq: baseFreq * 1.5, duration: 0.18, type: "sine", volume: 0.15, delay: 0.05 }
+            { freq: baseFreq * 0.5, endFreq: baseFreq * 1.1, duration: 0.13, type: "sawtooth", volume: 0.15, delay: 0 },
+            { freq: baseFreq, duration: 0.24, type: "triangle", volume: 0.32, delay: 0.02 },
+            { freq: baseFreq * 1.5, duration: 0.20, type: "sine", volume: 0.22, delay: 0.05 }
           ]);
         }
         function playFullChargeFanfare() {
           sfx.unlock();
           sfx.playPattern("ev_fanfare", [
-            { freq: 523.25, duration: 0.28, type: "triangle", volume: 0.24, delay: 0 },
-            { freq: 659.25, duration: 0.28, type: "triangle", volume: 0.24, delay: 0.08 },
-            { freq: 783.99, duration: 0.28, type: "triangle", volume: 0.24, delay: 0.16 },
-            { freq: 1046.5, duration: 0.28, type: "triangle", volume: 0.24, delay: 0.24 },
-            { freq: 1046.5, duration: 0.55, type: "sine", volume: 0.25, delay: 0.34 }
+            { freq: 523.25, duration: 0.24, type: "triangle", volume: 0.28, delay: 0 },
+            { freq: 659.25, duration: 0.24, type: "triangle", volume: 0.28, delay: 0.08 },
+            { freq: 783.99, duration: 0.24, type: "triangle", volume: 0.28, delay: 0.16 },
+            { freq: 1046.5, duration: 0.26, type: "triangle", volume: 0.30, delay: 0.24 },
+            { freq: 1318.5, duration: 0.52, type: "sine", volume: 0.30, delay: 0.33 }
           ]);
         }
         function playDriveOff() {
@@ -2075,9 +2078,6 @@
           computeLayout();
           roundBanner.classList.remove("visible");
           updateHUD();
-          if (speakPrompt && active) {
-            sfx.speak(getStepVoiceCue());
-          }
         }
 
         function spawnBurst(x, y, count, colors, speed = 220, sizeRange = [4, 10], shape = "circle") {
@@ -2235,7 +2235,6 @@
           playPlugSnap();
           spawnBurst(layout.car.portX, layout.car.portY, 22, ["#38bdf8", "#facc15", "#4ade80", "#ffffff"], 250, [5, 11], "star");
           addFloatingText(layout.car.portX, layout.car.portY - 45, "連接成功！⚡", "#0284c7");
-          sfx.speak("連接成功！依家撳架車，幫佢充電啦！");
           updateHUD();
         }
 
@@ -2294,10 +2293,6 @@
               if (guided.reachedPort) completeConnection();
             } else {
               spawnSparkle(layout.pod.plugX, layout.pod.plugY, "#facc15");
-              if (performance.now() - sfx.lastVoiceHintAt > 3000) {
-                sfx.lastVoiceHintAt = performance.now();
-                sfx.speak(getStepVoiceCue());
-              }
             }
           } else if (gameState === STATE.CHARGE) {
             const pad = 42;
@@ -2311,10 +2306,6 @@
               handleCarTap();
             } else {
               spawnSparkle(c.baseX + c.w * 0.5, c.y + c.h * 0.4, "#facc15");
-              if (performance.now() - sfx.lastVoiceHintAt > 3000) {
-                sfx.lastVoiceHintAt = performance.now();
-                sfx.speak("撳架藍色電動車幫佢充電呀！");
-              }
             }
           }
         }
@@ -2331,9 +2322,6 @@
           if (guided.onTrack && maxCurveIdx > prevIdx) {
             playMagnetPulse(guided.progress);
             if (Math.random() < 0.4) spawnSparkle(plugPos.x, plugPos.y, "#38bdf8");
-          } else if (!guided.onTrack && performance.now() - sfx.lastVoiceHintAt > 3500) {
-            sfx.lastVoiceHintAt = performance.now();
-            sfx.speak("要跟住條虛線行呀！");
           }
 
           if (guided.reachedPort) completeConnection();
@@ -2402,7 +2390,15 @@
 
         cueBtn.addEventListener("click", () => {
           sfx.unlock();
-          sfx.speak(getStepVoiceCue());
+          if (gameState === STATE.CONNECT) {
+            playPickup();
+            spawnSparkle(layout.pod.plugX, layout.pod.plugY, "#38bdf8");
+          } else if (gameState === STATE.CHARGE) {
+            playChargeTap(Math.min(MAX_TAPS, chargeTaps + 1));
+            spawnSparkle(layout.car.baseX + layout.car.w * 0.5, layout.car.y + layout.car.h * 0.4, "#facc15");
+          } else {
+            sfx.speak(getStepVoiceCue());
+          }
         });
         resetBtn.addEventListener("click", () => {
           sfx.unlock();
@@ -3251,10 +3247,12 @@
         function playSmokePop(cnt) {
           sfx.unlock();
           const scale = [523.25, 587.33, 659.25, 783.99, 880.0];
-          const freq = scale[Math.min(cnt - 1, scale.length - 1)] || 523.25;
-          sfx.playPattern("ap_pop_" + cnt, [
-            { freq: 260, endFreq: 520, duration: 0.07, type: "sine", volume: 0.18, delay: 0 },
-            { freq, duration: 0.2, type: "triangle", volume: 0.24, delay: 0.03 }
+          const idx = ((Math.max(1, cnt) - 1) % scale.length);
+          const freq = scale[idx] || 523.25;
+          sfx.playPattern("ap_pop_" + idx, [
+            { freq: 240, endFreq: 560, duration: 0.08, type: "sine", volume: 0.26, delay: 0 },
+            { freq, duration: 0.22, type: "triangle", volume: 0.30, delay: 0.03 },
+            { freq: freq * 1.5, duration: 0.14, type: "sine", volume: 0.18, delay: 0.06 }
           ]);
         }
         function playWarningChug() {
@@ -3493,6 +3491,18 @@
               sfx.speak(getStepVoiceCue());
             }
           } else if (gameState === STATE.SHOW_PROBLEM) {
+            // Also play sound effect & pop feedback whenever tapping black clouds in SHOW_PROBLEM
+            for (let i = smogClouds.length - 1; i >= 0; i--) {
+              const c = smogClouds[i];
+              if (Math.hypot(pos.x - c.x, pos.y - c.y) <= c.r * 1.45) {
+                smogClouds.splice(i, 1);
+                playSmokePop(SMOG_TARGET);
+                spawnBurst(c.x, c.y, 14, ["#ffffff", "#7dd3fc", "#fde047"], 220, [5, 11], "star");
+                addFloatingText(c.x, c.y - 12, "拍走黑煙！💨", "#0284c7");
+                spawnSmogCloud(true);
+                return;
+              }
+            }
             const v = layout.vehicle;
             const pad = 40;
             if (pos.x >= v.x - pad && pos.x <= v.x + v.w + pad && pos.y >= v.y - pad && pos.y <= v.y + v.h + pad) {
@@ -3700,21 +3710,62 @@
 
         function drawBackground() {
           const p = displayPollution;
-          const skyTop = lerpColor([110, 205, 250], [100, 112, 125], p);
-          const skyBot = lerpColor([224, 242, 254], [182, 178, 168], p);
+          const cleanGlow = isEV ? Math.max(0, Math.min(1, (0.35 - p) / 0.35)) : 0;
+
+          const skyTop = lerpColor([75, 185, 250], [100, 112, 125], p);
+          const skyBot = lerpColor([224, 247, 255], [182, 178, 168], p);
           const sky = ctx.createLinearGradient(0, 0, 0, layout.groundY);
           sky.addColorStop(0, skyTop);
           sky.addColorStop(1, skyBot);
           ctx.fillStyle = sky;
           ctx.fillRect(0, 0, width, layout.groundY);
 
+          // Radiant rainbow arc across the glorified clear sky after EV transformation / round clear
+          if (cleanGlow > 0.02) {
+            ctx.save();
+            ctx.globalAlpha = cleanGlow * 0.45;
+            const rbCx = width * 0.46;
+            const rbCy = layout.groundY - 4;
+            const rbR = Math.min(width * 0.44, layout.groundY * 0.78);
+            const rbColors = ["#ef4444", "#f97316", "#facc15", "#22c55e", "#38bdf8", "#8b5cf6"];
+            const bandW = Math.max(5, rbR * 0.024);
+            for (let ri = 0; ri < rbColors.length; ri++) {
+              ctx.strokeStyle = rbColors[ri];
+              ctx.lineWidth = bandW;
+              ctx.beginPath();
+              ctx.arc(rbCx, rbCy, rbR - ri * bandW * 0.9, Math.PI, Math.PI * 2);
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+
           const sunX = width * 0.87;
           const sunY = height * 0.19;
           const sunR = Math.min(width, height) * 0.058;
           ctx.save();
-          ctx.fillStyle = p < 0.35 ? "rgba(253, 224, 71, 0.35)" : "rgba(253, 224, 71, 0.12)";
+          // Rotating golden sunbeams when sky is clear
+          if (cleanGlow > 0.05) {
+            ctx.save();
+            ctx.translate(sunX, sunY);
+            ctx.rotate(time * 0.25);
+            ctx.globalAlpha = cleanGlow * 0.45;
+            ctx.fillStyle = "#fde047";
+            const rayCount = 12;
+            for (let rIdx = 0; rIdx < rayCount; rIdx++) {
+              const a = (Math.PI * 2 * rIdx) / rayCount;
+              ctx.beginPath();
+              ctx.moveTo(Math.cos(a - 0.1) * sunR * 1.15, Math.sin(a - 0.1) * sunR * 1.15);
+              ctx.lineTo(Math.cos(a) * sunR * 2.35, Math.sin(a) * sunR * 2.35);
+              ctx.lineTo(Math.cos(a + 0.1) * sunR * 1.15, Math.sin(a + 0.1) * sunR * 1.15);
+              ctx.closePath();
+              ctx.fill();
+            }
+            ctx.restore();
+          }
+
+          ctx.fillStyle = p < 0.35 ? "rgba(253, 224, 71, 0.42)" : "rgba(253, 224, 71, 0.12)";
           ctx.beginPath();
-          ctx.arc(sunX, sunY, sunR * 1.4, 0, Math.PI * 2);
+          ctx.arc(sunX, sunY, sunR * (1.4 + cleanGlow * 0.25), 0, Math.PI * 2);
           ctx.fill();
 
           ctx.fillStyle = lerpColor([253, 224, 71], [203, 192, 140], p);
@@ -3735,7 +3786,7 @@
           ctx.stroke();
           ctx.restore();
 
-          ctx.fillStyle = `rgba(255, 255, 255, ${0.88 - p * 0.45})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.92 - p * 0.45})`;
           for (const cl of clouds) {
             const cx = cl.x * width;
             const cy = cl.y * height;
@@ -3753,6 +3804,75 @@
 
           ctx.fillStyle = lerpColor([134, 239, 172], [148, 163, 128], p);
           ctx.fillRect(0, layout.groundY - 14, width, 24);
+
+          // Blooming wildflowers, fluttering butterflies, birds & twinkling sky stars when clean!
+          if (cleanGlow > 0.05) {
+            ctx.save();
+            ctx.globalAlpha = cleanGlow;
+
+            // Blooming flowers along green grass strip
+            const flowerColors = ["#f472b6", "#facc15", "#a855f7", "#fb7185", "#ffffff"];
+            for (let fi = 0; fi < 10; fi++) {
+              const fx = width * (0.04 + fi * 0.102);
+              const fy = layout.groundY - 7 + Math.sin(fi * 2.1) * 2;
+              const sway = Math.sin(time * 2.6 + fi) * 2.5;
+              const grow = cleanGlow;
+              ctx.strokeStyle = "#16a34a";
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.moveTo(fx, fy + 6);
+              ctx.lineTo(fx + sway, fy - 12 * grow);
+              ctx.stroke();
+
+              ctx.fillStyle = flowerColors[fi % flowerColors.length];
+              ctx.beginPath();
+              ctx.arc(fx + sway, fy - 13 * grow, 5.5 * grow, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = "#fde047";
+              ctx.beginPath();
+              ctx.arc(fx + sway, fy - 13 * grow, 2.2 * grow, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Happy flying birds across the clear blue sky
+            ctx.strokeStyle = "#1e3a8a";
+            ctx.lineWidth = 2.6;
+            ctx.lineCap = "round";
+            for (let bi = 0; bi < 3; bi++) {
+              const bx = ((width * (0.18 + bi * 0.24) + time * (26 + bi * 8)) % (width + 60)) - 30;
+              const by = height * (0.20 + bi * 0.055) + Math.sin(time * 3.5 + bi) * 8;
+              const wingY = Math.sin(time * 8 + bi * 1.7) * 5;
+              ctx.beginPath();
+              ctx.moveTo(bx - 11, by - wingY);
+              ctx.quadraticCurveTo(bx - 5, by - 7, bx, by);
+              ctx.quadraticCurveTo(bx + 5, by - 7, bx + 11, by - wingY);
+              ctx.stroke();
+            }
+
+            // Fluttering butterflies near trees & flowers
+            const bfColors = ["#f472b6", "#38bdf8", "#facc15"];
+            for (let bfi = 0; bfi < 3; bfi++) {
+              const bx = width * (0.22 + bfi * 0.28) + Math.sin(time * 1.4 + bfi * 2) * 26;
+              const by = layout.groundY - 42 - bfi * 14 + Math.cos(time * 2.5 + bfi) * 10;
+              const flap = 0.55 + 0.45 * Math.abs(Math.sin(time * 11 + bfi));
+              ctx.fillStyle = bfColors[bfi];
+              ctx.beginPath();
+              ctx.ellipse(bx - 5 * flap, by - 2, 6 * flap, 4.5, -0.35, 0, Math.PI * 2);
+              ctx.ellipse(bx + 5 * flap, by - 2, 6 * flap, 4.5, 0.35, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Twinkling stars & air sparkles in the bright sky
+            for (let si = 0; si < 7; si++) {
+              const sx = width * (0.12 + si * 0.13);
+              const sy = height * (0.24 + (si % 3) * 0.11);
+              const tw = 0.4 + 0.6 * Math.abs(Math.sin(time * 3.2 + si * 1.3));
+              ctx.fillStyle = `rgba(255, 255, 255, ${0.85 * tw})`;
+              drawStar(ctx, sx, sy, 6 * tw, 2.5 * tw, 4);
+              ctx.fill();
+            }
+            ctx.restore();
+          }
 
           const roadGrad = ctx.createLinearGradient(0, layout.groundY, 0, height);
           roadGrad.addColorStop(0, "#475569");
