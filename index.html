@@ -3225,7 +3225,6 @@
         let roundToken = 0;
         let evSpeechDone = false;
         let roundSpeechDone = false;
-        let postTransformPause = 0;
 
         let particles = [];
         let floatingTexts = [];
@@ -3373,7 +3372,6 @@
           roundToken++;
           evSpeechDone = false;
           roundSpeechDone = false;
-          postTransformPause = 0;
           currentVehicle = VEHICLES[vehicleIndex];
           gameState = STATE.POLLUTING_ARRIVE;
           stateTimer = 0;
@@ -3394,10 +3392,6 @@
           wheelAngle = 0;
           roundBanner.classList.remove("visible");
           updateHUD();
-          if (speakPrompt && active) {
-            spokenArriveCue = true;
-            sfx.speak(getStepVoiceCue());
-          }
         }
 
         function spawnBurst(x, y, count, colors, speed = 220, sizeRange = [5, 11], shape = "star") {
@@ -3428,6 +3422,13 @@
           return vpTracker.getPos(e);
         }
 
+        function beginCleanDrive() {
+          if (gameState !== STATE.EV_TRANSFORM) return;
+          gameState = STATE.CLEAN_DRIVE;
+          stateTimer = 0;
+          playCleanDrive();
+        }
+
         function triggerEVUpgrade() {
           if (gameState !== STATE.SHOW_PROBLEM) return;
           sfx.unlock();
@@ -3445,10 +3446,12 @@
           addFloatingText(cx, layout.vehicle.y - 35, "⚡ 零排放！沒有黑煙！", "#15803d");
           const tok = roundToken;
           evSpeechDone = false;
-          postTransformPause = 0;
           sfx.speak("好叻呀！換咗電動車，冇晒黑煙，空氣好清新呀！", {
             onComplete: () => {
-              if (tok === roundToken) evSpeechDone = true;
+              if (tok === roundToken) {
+                evSpeechDone = true;
+                beginCleanDrive();
+              }
             }
           });
           updateHUD();
@@ -3486,10 +3489,6 @@
                 return;
               }
             }
-            if (performance.now() - sfx.lastVoiceHintAt > 3000) {
-              sfx.lastVoiceHintAt = performance.now();
-              sfx.speak(getStepVoiceCue());
-            }
           } else if (gameState === STATE.SHOW_PROBLEM) {
             // Also play sound effect & pop feedback whenever tapping black clouds in SHOW_PROBLEM
             for (let i = smogClouds.length - 1; i >= 0; i--) {
@@ -3506,7 +3505,8 @@
             const v = layout.vehicle;
             const pad = 40;
             if (pos.x >= v.x - pad && pos.x <= v.x + v.w + pad && pos.y >= v.y - pad && pos.y <= v.y + v.h + pad) {
-              triggerEVUpgrade();
+              playWarningChug();
+              addFloatingText(v.x + v.w * 0.5, v.y - 20, "快啲撳綠色掣！👇", "#dc2626");
             }
           }
         }
@@ -3528,7 +3528,11 @@
 
         cueBtn.addEventListener("click", () => {
           sfx.unlock();
-          sfx.speak(getStepVoiceCue());
+          if (gameState === STATE.POLLUTING_ARRIVE || gameState === STATE.CLEAR_SMOG) {
+            playEnginePuff(currentVehicle.heavy);
+          } else {
+            sfx.speak(getStepVoiceCue());
+          }
         });
         evSwitchBtn.addEventListener("click", triggerEVUpgrade);
         resetBtn.addEventListener("click", () => {
@@ -3560,10 +3564,6 @@
               for (let i = 0; i < 3; i++) spawnSmogCloud(true);
               playEnginePuff(currentVehicle.heavy);
               updateHUD();
-              if (!spokenArriveCue) {
-                spokenArriveCue = true;
-                sfx.speak(getStepVoiceCue());
-              }
             }
           } else if (gameState === STATE.CLEAR_SMOG) {
             engineBounce = Math.sin(time * 26) * 2.2;
@@ -3583,15 +3583,8 @@
           } else if (gameState === STATE.EV_TRANSFORM) {
             engineBounce = 0;
             stateTimer += dt;
-            if (evSpeechDone) {
-              postTransformPause += dt;
-            }
-            // Wait for complete EV congratulation speech AND >= 2 seconds viewing the clean environment before driving off
-            if (evSpeechDone && stateTimer >= 2.0 && postTransformPause >= 1.2) {
-              gameState = STATE.CLEAN_DRIVE;
-              stateTimer = 0;
-              playCleanDrive();
-            }
+            // Drive off immediately once the EV congratulation audio prompt completes (pause = 0s)
+            if (evSpeechDone) beginCleanDrive();
           } else if (gameState === STATE.CLEAN_DRIVE) {
             stateTimer += dt;
             const evSpeed = Math.max(width * 0.34, 290) + stateTimer * 150;
