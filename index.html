@@ -3226,6 +3226,10 @@
         let transformFlash = 0;
         let isEV = false;
         let spokenArriveCue = false;
+        let roundToken = 0;
+        let evSpeechDone = false;
+        let roundSpeechDone = false;
+        let postTransformPause = 0;
 
         let particles = [];
         let floatingTexts = [];
@@ -3368,6 +3372,10 @@
 
         function startNewRound(advanceVehicle = true, speakPrompt = true) {
           if (advanceVehicle) vehicleIndex = (vehicleIndex + 1) % VEHICLES.length;
+          roundToken++;
+          evSpeechDone = false;
+          roundSpeechDone = false;
+          postTransformPause = 0;
           currentVehicle = VEHICLES[vehicleIndex];
           gameState = STATE.POLLUTING_ARRIVE;
           stateTimer = 0;
@@ -3437,7 +3445,14 @@
           const cy = layout.vehicle.y + layout.vehicle.h * 0.5;
           spawnBurst(cx, cy, 34, ["#22c55e", "#38bdf8", "#facc15", "#ffffff"], 340, [7, 14], "star");
           addFloatingText(cx, layout.vehicle.y - 35, "⚡ 零排放！沒有黑煙！", "#15803d");
-          sfx.speak("好叻呀！換咗電動車，冇晒黑煙，空氣好清新呀！");
+          const tok = roundToken;
+          evSpeechDone = false;
+          postTransformPause = 0;
+          sfx.speak("好叻呀！換咗電動車，冇晒黑煙，空氣好清新呀！", {
+            onComplete: () => {
+              if (tok === roundToken) evSpeechDone = true;
+            }
+          });
           updateHUD();
         }
 
@@ -3558,7 +3573,11 @@
           } else if (gameState === STATE.EV_TRANSFORM) {
             engineBounce = 0;
             stateTimer += dt;
-            if (stateTimer >= 1.5) {
+            if (evSpeechDone) {
+              postTransformPause += dt;
+            }
+            // Wait for complete EV congratulation speech AND >= 2 seconds viewing the clean environment before driving off
+            if (evSpeechDone && stateTimer >= 2.0 && postTransformPause >= 1.2) {
               gameState = STATE.CLEAN_DRIVE;
               stateTimer = 0;
               playCleanDrive();
@@ -3588,18 +3607,25 @@
               });
             }
 
-            if (layout.vehicle.x + vehicleXOffset > width + 120 && (!sfx.isSpeaking || stateTimer >= 3.2)) {
+            if (layout.vehicle.x + vehicleXOffset > width + 120) {
               gameState = STATE.ROUND_CLEAR;
               stateTimer = 0;
               updateHUD();
               roundBanner.classList.add("visible");
-              sfx.speak("做得好！電動車唔會整污糟空氣！準備下一關啦！");
+              const tok = roundToken;
+              roundSpeechDone = false;
+              sfx.speak("做得好！電動車唔會整污糟空氣！準備下一關啦！", {
+                onComplete: () => {
+                  if (tok === roundToken) roundSpeechDone = true;
+                }
+              });
               spawnBurst(width * 0.3, height * 0.35, 22, ["#22c55e", "#facc15", "#38bdf8", "#f472b6"], 300, [7, 13], "confetti");
               spawnBurst(width * 0.7, height * 0.35, 22, ["#22c55e", "#facc15", "#38bdf8", "#a855f7"], 300, [7, 13], "confetti");
             }
           } else if (gameState === STATE.ROUND_CLEAR) {
             stateTimer += dt;
-            if ((stateTimer >= 2.2 && !sfx.isSpeaking) || stateTimer >= 6.0) {
+            // Ensure end-of-round congratulation audio completes cleanly before starting next round
+            if (roundSpeechDone && stateTimer >= 2.0) {
               startNewRound(true, true);
             }
           }
@@ -4069,6 +4095,7 @@
           },
           stop() {
             active = false;
+            roundToken++;
             if (rafId) cancelAnimationFrame(rafId);
             rafId = null;
             sfx.stopSpeech();
