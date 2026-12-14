@@ -844,6 +844,225 @@
         padding: 6px 10px;
       }
     }
+    /* ================= THEME 5 GAME 2: 皇崗口岸自助通道 ================= */
+    .cp-card { border-color: #0ea5e9; }
+    .cp-card .card-art { background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 50%, #ede9fe 100%); }
+    .cp-card .play-pill { background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%); }
+
+    #cp-screen {
+      background: radial-gradient(circle at 50% 30%, #e0f2fe 0%, #bfdbfe 45%, #c7d2fe 100%);
+      overflow: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+    }
+    #cp-screen::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 2px, transparent 2px 64px);
+      pointer-events: none;
+    }
+    #cp-gate-title {
+      position: absolute;
+      top: max(76px, calc(env(safe-area-inset-top) + 64px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 11;
+      background: linear-gradient(180deg, #1d4ed8 0%, #1e40af 100%);
+      color: #fff;
+      font-weight: 900;
+      font-size: clamp(18px, 3vw, 30px);
+      padding: 8px 28px;
+      border-radius: 999px;
+      border: 4px solid #fff;
+      box-shadow: 0 8px 20px rgba(30, 64, 175, 0.35);
+      white-space: nowrap;
+    }
+    #cp-stage {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      width: min(50vh, 66vw);
+      height: min(50vh, 66vw);
+      z-index: 5;
+    }
+    .cp-frame {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #0f172a;
+      border: 8px solid #ffffff;
+      box-shadow: 0 16px 44px rgba(30, 64, 175, 0.35), inset 0 0 0 4px #38bdf8;
+    }
+    #cp-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+      background: #0f172a;
+    }
+    #cp-avatar {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: min(26vh, 34vw);
+      background: linear-gradient(180deg, #38bdf8 0%, #1e3a8a 100%);
+    }
+    #cp-face-guide {
+      position: absolute;
+      left: 25%; right: 25%; top: 12%; bottom: 12%;
+      border: 5px dashed rgba(255,255,255,0.92);
+      border-radius: 50%;
+      box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.30);
+      pointer-events: none;
+      transition: border-color 0.2s ease;
+    }
+    #cp-face-guide.ok { border-color: #4ade80; border-style: solid; }
+    #cp-scan {
+      position: absolute; left: 0; right: 0; height: 14%;
+      background: linear-gradient(180deg, rgba(56,189,248,0) 0%, rgba(56,189,248,0.75) 50%, rgba(56,189,248,0) 100%);
+      border-top: 3px solid rgba(186, 230, 253, 0.95);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #cp-flash {
+      position: absolute; inset: 0;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #cp-flash.go { animation: cpFlash 0.55s ease-out; }
+    @keyframes cpFlash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+    #cp-finger-wrap {
+      position: absolute; inset: 0;
+      display: none;
+      background: linear-gradient(180deg, #0c4a6e 0%, #082f49 100%);
+      align-items: center; justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+    #cp-fp-canvas { width: 86%; height: 86%; pointer-events: none; }
+    #cp-finger-hint {
+      position: absolute; left: 0; right: 0; bottom: 9%;
+      text-align: center; color: #bae6fd; font-weight: 900;
+      font-size: clamp(15px, 2.4vw, 22px);
+      pointer-events: none;
+    }
+    #cp-count {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: min(22vh, 30vw);
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 6px 0 #1d4ed8, 0 10px 26px rgba(15, 23, 42, 0.6);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #cp-count.pop { animation: cpPop 0.5s ease-out; }
+    @keyframes cpPop { 0% { transform: scale(1.6); } 100% { transform: scale(1); } }
+    #cp-ring {
+      position: absolute; inset: -22px;
+      width: calc(100% + 44px); height: calc(100% + 44px);
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    #cp-ring circle { fill: none; stroke-width: 14; }
+    #cp-ring .bg { stroke: rgba(255,255,255,0.7); }
+    #cp-ring .fg { stroke: #22c55e; stroke-linecap: round; transition: stroke 0.2s ease; }
+    #cp-ring.waiting .fg { stroke: #f59e0b; }
+    #cp-ring.idle .fg { stroke: #38bdf8; }
+    #cp-processing {
+      position: absolute; inset: 0;
+      display: none;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff; font-weight: 900;
+      font-size: clamp(18px, 3vw, 28px);
+      text-align: center;
+    }
+    #cp-processing.show { display: flex; }
+    #cp-spinner {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      border: 8px solid rgba(255,255,255,0.3);
+      border-top-color: #38bdf8;
+      animation: cpSpin 0.8s linear infinite;
+    }
+    @keyframes cpSpin { to { transform: rotate(360deg); } }
+    #cp-doors {
+      position: absolute; inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 3;
+    }
+    #cp-doors .door {
+      position: absolute; top: 0; bottom: 0; width: 50%;
+      background: linear-gradient(180deg, #16a34a 0%, #15803d 100%);
+      transition: transform 0.9s cubic-bezier(0.6, 0, 0.3, 1);
+      display: flex; align-items: center; font-size: min(10vh, 14vw);
+      transform: translateX(-101%);
+    }
+    #cp-doors .door.l { left: 0; justify-content: flex-end; }
+    #cp-doors .door.r { right: 0; transform: translateX(101%); }
+    #cp-doors.closed .door.l, #cp-doors.closed .door.r { transform: translateX(0); }
+    #cp-start-btn {
+      position: absolute;
+      left: 50%;
+      bottom: max(70px, calc(env(safe-area-inset-bottom) + 60px));
+      transform: translateX(-50%);
+      z-index: 15;
+      display: none;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      color: #fff;
+      border: 5px solid #fff;
+      border-radius: 999px;
+      padding: 14px 40px;
+      font-size: clamp(20px, 3.2vw, 32px);
+      font-weight: 900;
+      box-shadow: 0 8px 0 #15803d, 0 16px 32px rgba(22, 163, 74, 0.4);
+      cursor: pointer;
+      animation: evBtnPulse 1.2s ease-in-out infinite;
+    }
+    #cp-start-btn.show { display: block; }
+    #cp-passport {
+      position: absolute;
+      right: max(14px, env(safe-area-inset-right));
+      top: 54%;
+      transform: translateY(-50%);
+      z-index: 9;
+      display: flex; flex-direction: column; gap: 10px;
+      background: rgba(255,255,255,0.92);
+      border: 4px solid #fff;
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: 0 10px 26px rgba(15, 35, 65, 0.2);
+    }
+    .cp-slot {
+      width: clamp(78px, 12vw, 128px);
+      text-align: center;
+      font-weight: 900;
+      font-size: clamp(11px, 1.6vw, 15px);
+      color: #475569;
+    }
+    .cp-slot .pic {
+      width: 100%; aspect-ratio: 1;
+      border-radius: 14px;
+      background: #e2e8f0 center/cover no-repeat;
+      border: 3px dashed #94a3b8;
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(24px, 4vw, 40px);
+      color: #94a3b8;
+      margin-bottom: 3px;
+      overflow: hidden;
+    }
+    .cp-slot.done .pic { border: 3px solid #22c55e; color: transparent; animation: cpPop 0.5s ease-out; }
+    .cp-slot.done { color: #15803d; }
+    @media (max-width: 720px) {
+      #cp-passport { flex-direction: row; top: auto; bottom: max(60px, calc(env(safe-area-inset-bottom) + 52px)); right: 50%; transform: translateX(50%); }
+    }
   </style>
 </head>
 <body>
@@ -1181,6 +1400,68 @@
       </div>
     </section>
 
+    <!-- ==================== GAME 9: THEME 5 皇崗口岸 SELF-SERVICE CHANNEL ==================== -->
+    <section id="cp-screen" class="screen" aria-label="皇崗口岸合作查驗自助通道">
+      <div class="hud">
+        <div class="hud-left">
+          <button id="cp-home-btn" class="icon-btn" title="返回主題" aria-label="返回主題">🏠</button>
+          <div class="steps-bar">
+            <div id="cp-step-1" class="step-pill active"><span>📸</span><span class="step-label">1. 面部拍照</span></div>
+            <span class="step-arrow">➔</span>
+            <div id="cp-step-2" class="step-pill"><span>👍</span><span class="step-label">2. 按指模</span></div>
+            <span class="step-arrow">➔</span>
+            <div id="cp-step-3" class="step-pill"><span>🤳</span><span class="step-label">3. 再影相</span></div>
+          </div>
+        </div>
+        <div class="hud-buttons">
+          <button id="cp-cue-btn" class="icon-btn" title="再聽一次" aria-label="再聽一次">🗣️</button>
+          <button id="cp-sound-btn" class="icon-btn" title="開關聲音" aria-label="開關聲音">🔊</button>
+          <button id="cp-reset-btn" class="icon-btn" title="重新開始" aria-label="重新開始">🔄</button>
+        </div>
+      </div>
+
+      <div id="cp-gate-title">第 1 關：面部拍照 📸</div>
+
+      <div id="cp-stage">
+        <div class="cp-frame">
+          <div id="cp-avatar">🙂</div>
+          <video id="cp-video" playsinline muted autoplay></video>
+          <div id="cp-face-guide"></div>
+          <div id="cp-finger-wrap">
+            <canvas id="cp-fp-canvas" width="320" height="320"></canvas>
+            <div id="cp-finger-hint">👍 將大拇指按喺呢度</div>
+          </div>
+          <div id="cp-scan"></div>
+          <div id="cp-count">3</div>
+          <div id="cp-flash"></div>
+          <div id="cp-processing"><div id="cp-spinner"></div><div id="cp-processing-text">處理緊，請稍等…</div></div>
+        </div>
+        <svg id="cp-ring" class="idle" viewBox="0 0 100 100" aria-hidden="true">
+          <circle class="bg" cx="50" cy="50" r="47" pathLength="100"></circle>
+          <circle class="fg" id="cp-ring-fg" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"></circle>
+        </svg>
+        <div id="cp-doors" class="closed"><div class="door l">🚪</div><div class="door r">🚪</div></div>
+      </div>
+
+      <div id="cp-passport">
+        <div id="cp-slot-1" class="cp-slot"><div class="pic">📸</div>面部相片</div>
+        <div id="cp-slot-2" class="cp-slot"><div class="pic">👍</div>指模</div>
+        <div id="cp-slot-3" class="cp-slot"><div class="pic">🤳</div>第二張相</div>
+      </div>
+
+      <button id="cp-start-btn" type="button">📷 準備好，開始！</button>
+
+      <div id="cp-prompt-banner" class="prompt-banner">
+        <span id="cp-prompt-icon">📸</span><span id="cp-prompt-text">請望住鏡頭，將面孔放喺圓圈中間！</span>
+      </div>
+
+      <div id="cp-round-banner" class="round-banner" aria-live="polite">
+        <div class="round-emoji">🛂✅🌉🎉</div>
+        <div class="round-title">順利過關！旅途愉快！</div>
+        <div class="round-sub">你完成咗皇崗口岸自助通道三個關口！</div>
+      </div>
+    </section>
+
     <div id="no-js-notice">
       ⚠️ 請使用 <strong>Safari</strong> 瀏覽器開啟此遊戲！<br />
       （在 iPad「檔案」預覽模式中無法執行互動動畫，請點選分享 ⬆️ →「在 Safari 中開啟」。）
@@ -1285,7 +1566,8 @@
         document.getElementById("hsk-sound-btn"),
         document.getElementById("recycle-sound-btn"),
         document.getElementById("bw-sound-btn"),
-        document.getElementById("gba-sound-btn")
+        document.getElementById("gba-sound-btn"),
+        document.getElementById("cp-sound-btn")
       ];
 
       class SharedAudio {
@@ -9801,6 +10083,594 @@
       // =========================================================
       // CURRICULUM THEMES & APP NAVIGATION CONTROLLER
       // =========================================================
+      function createCheckpointGame() {
+        const $ = (id) => document.getElementById(id);
+        const video = $("cp-video");
+        const avatar = $("cp-avatar");
+        const faceGuide = $("cp-face-guide");
+        const fingerWrap = $("cp-finger-wrap");
+        const fpCanvas = $("cp-fp-canvas");
+        const fpCtx = fpCanvas.getContext("2d");
+        const fingerHint = $("cp-finger-hint");
+        const scanEl = $("cp-scan");
+        const countEl = $("cp-count");
+        const flashEl = $("cp-flash");
+        const processing = $("cp-processing");
+        const processingText = $("cp-processing-text");
+        const ring = $("cp-ring");
+        const ringFg = $("cp-ring-fg");
+        const doors = $("cp-doors");
+        const startBtn = $("cp-start-btn");
+        const gateTitle = $("cp-gate-title");
+        const promptIcon = $("cp-prompt-icon");
+        const promptText = $("cp-prompt-text");
+        const promptBanner = $("cp-prompt-banner");
+        const roundBanner = $("cp-round-banner");
+        const cueBtn = $("cp-cue-btn");
+        const resetBtn = $("cp-reset-btn");
+        const stepEls = [$("cp-step-1"), $("cp-step-2"), $("cp-step-3")];
+        const slotEls = [$("cp-slot-1"), $("cp-slot-2"), $("cp-slot-3")];
+        const slotDefaults = ["📸", "👍", "🤳"];
+
+        const HOLD = 3;
+        const GATES = [
+          {
+            type: "face", icon: "📸", title: "第 1 關：面部拍照 📸",
+            prompt: "望住鏡頭，將面孔放喺圓圈中間，保持 3 秒唔好郁！",
+            speech: "第一關：面部拍照。請望住鏡頭，將面孔放喺圓圈中間，保持三秒唔好郁！",
+            wait: "相片處理緊，請稍等…",
+            done: "面部相片拍攝完成！閘口打開，請前往第二關！"
+          },
+          {
+            type: "finger", icon: "👍", title: "第 2 關：按指模 👍",
+            prompt: "將大拇指按喺圓圈入面，保持 3 秒唔好放手！",
+            speech: "第二關：按指模。請將大拇指用力按喺圓圈入面，保持三秒唔好放手！",
+            wait: "指模分析緊，請稍等…",
+            done: "指模掃描完成！閘口打開，請前往第三關！"
+          },
+          {
+            type: "face", icon: "🤳", title: "第 3 關：再影一次相 🤳",
+            prompt: "再望住鏡頭，保持 3 秒唔好郁，等相機影相！",
+            speech: "第三關：再影一次相。請再望住鏡頭，保持三秒唔好郁！",
+            wait: "相片處理緊，請稍等…",
+            done: "好叻呀！你完成晒皇崗口岸三個關口，順利過關啦！旅途愉快！"
+          }
+        ];
+
+        let active = false;
+        let token = 0;
+        let rafId = null;
+        let lastT = null;
+        let timers = [];
+        let step = 0;
+        let phase = "idle"; // idle | speaking | ready | hold | processing | transition | done
+        let holdT = 0;
+        let manual = false;
+        let fingerPointers = new Set();
+        let lastCount = -1;
+        let lastBeepAt = 0;
+        let animTime = 0;
+        let stream = null;
+        let camState = "none"; // none | pending | ok | fail
+        let detector = null;
+        let detecting = false;
+        let faceOk = false;
+        let lastDetectAt = 0;
+        let fpDoneImage = false;
+
+        function later(fn, ms) {
+          const tok = token;
+          const id = setTimeout(() => { if (tok === token && active) fn(); }, ms);
+          timers.push(id);
+        }
+        function clearTimers() {
+          for (const id of timers) clearTimeout(id);
+          timers = [];
+        }
+
+        function setPrompt(icon, text, border) {
+          promptIcon.textContent = icon;
+          promptText.textContent = text;
+          promptBanner.style.borderColor = border || "#38bdf8";
+        }
+
+        // ---------- sound effects ----------
+        function sndTick(n) {
+          sfx.playPattern("cp_tick_" + n, [{ freq: 520 + n * 160, duration: 0.12, type: "triangle", volume: 0.22 }]);
+        }
+        function sndScan(p) {
+          const b = Math.round(p * 6);
+          sfx.playPattern("cp_scan_" + b, [{ freq: 420 + b * 70, endFreq: 520 + b * 70, duration: 0.14, type: "sine", volume: 0.11 }]);
+        }
+        function sndShutter() {
+          sfx.playPattern("cp_shutter", [
+            { freq: 2100, duration: 0.04, type: "square", volume: 0.16 },
+            { freq: 900, duration: 0.08, type: "square", volume: 0.14, delay: 0.07 },
+            { freq: 1568, duration: 0.2, type: "triangle", volume: 0.2, delay: 0.2 }
+          ]);
+        }
+        function sndFingerOk() {
+          sfx.playPattern("cp_fp_ok", [
+            { freq: 659.25, duration: 0.1, type: "triangle", volume: 0.22 },
+            { freq: 880, duration: 0.1, type: "triangle", volume: 0.22, delay: 0.1 },
+            { freq: 1318.5, duration: 0.3, type: "triangle", volume: 0.24, delay: 0.2 }
+          ]);
+        }
+        function sndProcessing() {
+          sfx.playPattern("cp_proc", [
+            { freq: 700, duration: 0.07, type: "sine", volume: 0.14 },
+            { freq: 700, duration: 0.07, type: "sine", volume: 0.14, delay: 0.3 },
+            { freq: 700, duration: 0.07, type: "sine", volume: 0.14, delay: 0.6 },
+            { freq: 700, duration: 0.07, type: "sine", volume: 0.14, delay: 0.9 }
+          ]);
+        }
+        function sndDoor() {
+          sfx.playPattern("cp_door", [
+            { freq: 180, endFreq: 420, duration: 0.55, type: "sawtooth", volume: 0.1 },
+            { freq: 880, duration: 0.12, type: "triangle", volume: 0.22, delay: 0.55 },
+            { freq: 1174.66, duration: 0.22, type: "triangle", volume: 0.24, delay: 0.67 }
+          ]);
+        }
+        function sndFail() {
+          sfx.playPattern("cp_fail", [
+            { freq: 330, duration: 0.14, type: "square", volume: 0.14 },
+            { freq: 220, duration: 0.22, type: "square", volume: 0.14, delay: 0.16 }
+          ]);
+        }
+        function sndWin() {
+          sfx.playPattern("cp_win", [
+            { freq: 523.25, duration: 0.14, type: "triangle", volume: 0.24 },
+            { freq: 659.25, duration: 0.14, type: "triangle", volume: 0.24, delay: 0.14 },
+            { freq: 783.99, duration: 0.14, type: "triangle", volume: 0.24, delay: 0.28 },
+            { freq: 1046.5, duration: 0.4, type: "triangle", volume: 0.26, delay: 0.42 }
+          ]);
+        }
+
+        // ---------- camera ----------
+        function startCamera() {
+          if (camState === "pending" || camState === "ok") return;
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            camState = "fail";
+            return;
+          }
+          camState = "pending";
+          const tok = token;
+          navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: { ideal: 720 }, height: { ideal: 720 } }, audio: false })
+            .then((s) => {
+              if (!active || tok !== token) { s.getTracks().forEach((t) => t.stop()); return; }
+              stream = s;
+              video.srcObject = s;
+              const p = video.play();
+              if (p && p.catch) p.catch(() => {});
+              camState = "ok";
+              avatar.style.display = "none";
+              video.style.display = "block";
+            })
+            .catch(() => {
+              camState = "fail";
+              avatar.style.display = "flex";
+              video.style.display = "none";
+            });
+        }
+        function stopCamera() {
+          if (stream) {
+            try { stream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+          }
+          stream = null;
+          try { video.srcObject = null; } catch (_) {}
+          camState = "none";
+          avatar.style.display = "flex";
+        }
+
+        function grabPhoto() {
+          const c = document.createElement("canvas");
+          c.width = 240; c.height = 240;
+          const g = c.getContext("2d");
+          const vw = video.videoWidth, vh = video.videoHeight;
+          if (camState === "ok" && vw > 0 && vh > 0) {
+            const s = Math.min(vw, vh);
+            g.save();
+            g.translate(240, 0);
+            g.scale(-1, 1);
+            g.drawImage(video, (vw - s) / 2, (vh - s) / 2, s, s, 0, 0, 240, 240);
+            g.restore();
+          } else {
+            const grd = g.createLinearGradient(0, 0, 0, 240);
+            grd.addColorStop(0, "#38bdf8");
+            grd.addColorStop(1, "#1e3a8a");
+            g.fillStyle = grd;
+            g.fillRect(0, 0, 240, 240);
+            g.font = "150px sans-serif";
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            g.fillText("🙂", 120, 128);
+          }
+          return c.toDataURL("image/jpeg", 0.8);
+        }
+
+        function fillSlot(i, dataUrl) {
+          const pic = slotEls[i].querySelector(".pic");
+          pic.style.backgroundImage = `url(${dataUrl})`;
+          pic.textContent = "";
+          slotEls[i].classList.add("done");
+        }
+        function clearSlots() {
+          slotEls.forEach((el, i) => {
+            el.classList.remove("done");
+            const pic = el.querySelector(".pic");
+            pic.style.backgroundImage = "";
+            pic.textContent = slotDefaults[i];
+          });
+        }
+
+        // ---------- fingerprint drawing ----------
+        function drawFingerprint(progress, pressed, complete) {
+          const W = fpCanvas.width, H = fpCanvas.height;
+          fpCtx.clearRect(0, 0, W, H);
+          const cx = W / 2, cy = H / 2 + 6;
+          // pad glow
+          const glow = fpCtx.createRadialGradient(cx, cy, 10, cx, cy, W * 0.46);
+          glow.addColorStop(0, pressed || complete ? "rgba(56,189,248,0.55)" : "rgba(56,189,248,0.18)");
+          glow.addColorStop(1, "rgba(56,189,248,0)");
+          fpCtx.fillStyle = glow;
+          fpCtx.fillRect(0, 0, W, H);
+
+          const drawRidges = (color, width) => {
+            fpCtx.strokeStyle = color;
+            fpCtx.lineWidth = width;
+            fpCtx.lineCap = "round";
+            for (let k = 0; k < 20; k++) {
+              const rx = 10 + k * 7.2;
+              const ry = 14 + k * 8.4;
+              const gapStart = (k * 1.7) % (Math.PI * 2);
+              const gapLen = k < 3 ? 0 : 0.35 + (k % 4) * 0.12;
+              const a0 = gapStart + gapLen;
+              const a1 = gapStart + Math.PI * 2;
+              fpCtx.beginPath();
+              for (let a = a0; a <= a1; a += 0.08) {
+                const wob = 1 + 0.035 * Math.sin(a * 5 + k) + 0.02 * Math.sin(a * 9 - k * 0.7);
+                const x = cx + Math.cos(a) * rx * wob;
+                const y = cy - 6 + Math.sin(a) * ry * wob * (Math.sin(a) < 0 ? 0.98 : 1);
+                if (a === a0) fpCtx.moveTo(x, y); else fpCtx.lineTo(x, y);
+              }
+              fpCtx.stroke();
+            }
+          };
+          // faint outline
+          drawRidges("rgba(125,211,252,0.28)", 3);
+          // scanned reveal (bottom to top)
+          const p = complete ? 1 : progress;
+          if (p > 0) {
+            fpCtx.save();
+            fpCtx.beginPath();
+            fpCtx.rect(0, H * (1 - p), W, H * p + 2);
+            fpCtx.clip();
+            drawRidges(complete ? "#e0f2fe" : "#7dd3fc", 4);
+            fpCtx.restore();
+            if (!complete) {
+              const y = H * (1 - p);
+              fpCtx.fillStyle = "rgba(186,230,253,0.9)";
+              fpCtx.fillRect(W * 0.08, y - 2, W * 0.84, 4);
+            }
+          }
+        }
+
+        // ---------- gate flow ----------
+        function setMode(type) {
+          if (type === "face") {
+            faceGuide.style.display = "block";
+            fingerWrap.style.display = "none";
+          } else {
+            faceGuide.style.display = "none";
+            fingerWrap.style.display = "flex";
+          }
+        }
+
+        function updateSteps() {
+          stepEls.forEach((el, i) => {
+            el.classList.remove("active", "done");
+            if (i < step) el.classList.add("done");
+            else if (i === step && phase !== "done") el.classList.add("active");
+          });
+          if (phase === "done") stepEls.forEach((el) => { el.classList.remove("active"); el.classList.add("done"); });
+        }
+
+        function setRing(progress, cls) {
+          ringFg.setAttribute("stroke-dashoffset", String(Math.max(0, 100 - progress * 100)));
+          ring.setAttribute("class", cls);
+        }
+
+        function enterGate(i) {
+          token++;
+          clearTimers();
+          step = i;
+          holdT = 0;
+          manual = false;
+          faceOk = false;
+          fpDoneImage = false;
+          lastCount = -1;
+          fingerPointers.clear();
+          const g = GATES[i];
+          phase = "speaking";
+          setMode(g.type);
+          gateTitle.textContent = g.title;
+          updateSteps();
+          countEl.style.opacity = "0";
+          scanEl.style.opacity = "0";
+          processing.classList.remove("show");
+          startBtn.classList.remove("show");
+          faceGuide.classList.remove("ok");
+          setRing(0, "idle");
+          drawFingerprint(0, false, false);
+          fingerHint.textContent = "👍 將大拇指按喺呢度";
+          setPrompt(g.icon, "請聽提示…", "#94a3b8");
+          if (g.type === "face") startCamera();
+          const tok = token;
+          sfx.speak(g.speech, {
+            onComplete: () => {
+              if (tok !== token || !active) return;
+              phase = "ready";
+              setPrompt(g.icon, g.prompt, "#38bdf8");
+            }
+          });
+        }
+
+        function resetAll() {
+          token++;
+          clearTimers();
+          sfx.stopSpeech();
+          roundBanner.classList.remove("visible");
+          clearSlots();
+          doors.classList.remove("closed");
+          enterGate(0);
+        }
+
+        function faceDetectorMode() {
+          return !!detector && camState === "ok";
+        }
+
+        function runFaceDetection(now) {
+          if (!faceDetectorMode() || detecting || now - lastDetectAt < 260) return;
+          if (!video.videoWidth) return;
+          detecting = true;
+          lastDetectAt = now;
+          detector.detect(video).then((faces) => {
+            if (!faces || !faces.length) { faceOk = false; return; }
+            const b = faces[0].boundingBox;
+            const vw = video.videoWidth, vh = video.videoHeight;
+            const cx = (b.x + b.width / 2) / vw;
+            const cy = (b.y + b.height / 2) / vh;
+            faceOk = Math.abs(cx - 0.5) < 0.2 && Math.abs(cy - 0.5) < 0.22 && b.width / vw > 0.2;
+          }).catch(() => {
+            detector = null;
+            faceOk = false;
+          }).then(() => { detecting = false; });
+        }
+
+        function beginCapture() {
+          phase = "processing";
+          const g = GATES[step];
+          const tok = token;
+          countEl.style.opacity = "0";
+          scanEl.style.opacity = "0";
+          setRing(1, "");
+          let dataUrl;
+          if (g.type === "face") {
+            sndShutter();
+            flashEl.classList.remove("go");
+            void flashEl.offsetWidth;
+            flashEl.classList.add("go");
+            dataUrl = grabPhoto();
+            setPrompt("📸", "咔嚓！相片拍好啦！", "#22c55e");
+          } else {
+            sndFingerOk();
+            drawFingerprint(1, false, true);
+            fpDoneImage = true;
+            const c = document.createElement("canvas");
+            c.width = 240; c.height = 240;
+            const x = c.getContext("2d");
+            x.fillStyle = "#0c4a6e";
+            x.fillRect(0, 0, 240, 240);
+            x.drawImage(fpCanvas, 0, 0, 240, 240);
+            dataUrl = c.toDataURL("image/png");
+            setPrompt("👍", "指模掃描好啦！", "#22c55e");
+          }
+          fillSlot(step, dataUrl);
+          later(() => {
+            processingText.textContent = g.wait;
+            processing.classList.add("show");
+            sndProcessing();
+            setPrompt("⏳", g.wait + " 唔好走開！", "#f59e0b");
+          }, 700);
+          later(() => {
+            processing.classList.remove("show");
+            gateSuccess();
+          }, 2300);
+        }
+
+        function gateSuccess() {
+          const g = GATES[step];
+          const last = step === GATES.length - 1;
+          const tok = token;
+          // door visual: close instantly, then slide open
+          doors.style.transition = "none";
+          doors.querySelectorAll(".door").forEach((d) => { d.style.transition = "none"; });
+          doors.classList.add("closed");
+          void doors.offsetWidth;
+          doors.querySelectorAll(".door").forEach((d) => { d.style.transition = ""; });
+          phase = "transition";
+          stepEls[step].classList.remove("active");
+          stepEls[step].classList.add("done");
+          setPrompt("✅", last ? "三個關口全部通過！" : "通過！閘口即將打開…", "#22c55e");
+          if (last) sndWin(); else sndDoor();
+          sfx.speak(g.done, {
+            onComplete: () => {
+              if (tok !== token || !active) return;
+              if (last) {
+                phase = "done";
+                doors.classList.remove("closed");
+                updateSteps();
+                roundBanner.classList.add("visible");
+                later(() => {
+                  roundBanner.classList.remove("visible");
+                  resetAll();
+                }, 2500);
+              } else {
+                doors.classList.remove("closed");
+                later(() => enterGate(step + 1), 900);
+              }
+            }
+          });
+        }
+
+        function update(dt) {
+          animTime += dt;
+          const g = GATES[step];
+          const now = performance.now();
+
+          // start button visibility (only when no face detector)
+          const needStartBtn = phase === "ready" && g.type === "face" && !faceDetectorMode() && camState !== "pending" && !manual;
+          startBtn.classList.toggle("show", needStartBtn);
+          if (phase === "ready" && g.type === "face" && camState === "pending") {
+            setPrompt("📷", "請允許使用相機…", "#f59e0b");
+          }
+
+          if (g.type === "face" && (phase === "ready" || phase === "hold")) {
+            runFaceDetection(now);
+            faceGuide.classList.toggle("ok", faceDetectorMode() ? faceOk : manual);
+          }
+
+          if (phase === "ready" || phase === "hold") {
+            let cond;
+            if (g.type === "face") cond = faceDetectorMode() ? faceOk : manual;
+            else cond = fingerPointers.size > 0;
+
+            if (cond) {
+              if (phase === "ready") {
+                phase = "hold";
+                setPrompt(g.icon, "保持唔好郁！等相機處理中…", "#f59e0b");
+                if (g.type === "face") sndTick(0);
+              }
+              holdT += dt;
+              const n = Math.max(1, Math.ceil(HOLD - holdT));
+              if (n !== lastCount) {
+                lastCount = n;
+                countEl.textContent = String(n);
+                countEl.style.opacity = "1";
+                countEl.classList.remove("pop");
+                void countEl.offsetWidth;
+                countEl.classList.add("pop");
+                if (g.type === "face") sndTick(3 - n + 1);
+              }
+              if (g.type === "finger" && now - lastBeepAt > 330) {
+                lastBeepAt = now;
+                sndScan(holdT / HOLD);
+              }
+              scanEl.style.opacity = "1";
+              scanEl.style.top = (4 + (0.5 + 0.5 * Math.sin(animTime * 5)) * 80) + "%";
+              setRing(holdT / HOLD, "waiting");
+              if (holdT >= HOLD) {
+                holdT = HOLD;
+                beginCapture();
+              }
+            } else if (phase === "hold") {
+              // lost: finger lifted early / face moved
+              phase = "ready";
+              holdT = 0;
+              lastCount = -1;
+              manual = false;
+              countEl.style.opacity = "0";
+              scanEl.style.opacity = "0";
+              setRing(0, "idle");
+              sndFail();
+              if (g.type === "finger") {
+                setPrompt("⚠️", "唔好放手呀！再用力按住 3 秒！", "#ef4444");
+              } else {
+                setPrompt("⚠️", faceDetectorMode() ? "面孔要放喺圓圈中間，再嚟過！" : "相機未完成，再撳掣重新開始！", "#ef4444");
+              }
+            } else {
+              setRing(0, "idle");
+            }
+
+            if (g.type === "finger") {
+              drawFingerprint(holdT / HOLD, fingerPointers.size > 0, false);
+            }
+          }
+        }
+
+        function loop(t) {
+          if (!active) return;
+          try {
+            if (lastT === null) lastT = t;
+            const dt = Math.max(0, Math.min((t - lastT) / 1000, 0.05));
+            lastT = t;
+            update(dt);
+            rafId = requestAnimationFrame(loop);
+          } catch (err) {
+            showFatalError(err);
+          }
+        }
+
+        // ---------- input ----------
+        fingerWrap.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          sfx.unlock();
+          fingerPointers.add(e.pointerId);
+          try { fingerWrap.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+        const releaseFinger = (e) => { fingerPointers.delete(e.pointerId); };
+        fingerWrap.addEventListener("pointerup", releaseFinger);
+        fingerWrap.addEventListener("pointercancel", releaseFinger);
+        fingerWrap.addEventListener("lostpointercapture", releaseFinger);
+        fingerWrap.addEventListener("contextmenu", (e) => e.preventDefault());
+
+        startBtn.addEventListener("click", () => {
+          sfx.unlock();
+          if (phase !== "ready") return;
+          manual = true;
+          startBtn.classList.remove("show");
+        });
+        cueBtn.addEventListener("click", () => {
+          sfx.unlock();
+          if (phase === "ready") {
+            const g = GATES[step];
+            sfx.speak(g.speech);
+          }
+        });
+        resetBtn.addEventListener("click", () => {
+          sfx.unlock();
+          resetAll();
+        });
+
+        return {
+          start() {
+            active = true;
+            lastT = null;
+            animTime = 0;
+            if (!detector && "FaceDetector" in window) {
+              try { detector = new window.FaceDetector({ fastMode: true, maxDetectedFaces: 1 }); } catch (_) { detector = null; }
+            }
+            video.style.display = "none";
+            avatar.style.display = "flex";
+            resetAll();
+            rafId = requestAnimationFrame(loop);
+          },
+          stop() {
+            active = false;
+            token++;
+            clearTimers();
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = null;
+            stopCamera();
+            roundBanner.classList.remove("visible");
+            processing.classList.remove("show");
+            startBtn.classList.remove("show");
+            sfx.stopSpeech();
+          },
+          resize() {}
+        };
+      }
+
       const THEMES = [
         {
           id: "theme-1",
@@ -9911,6 +10781,13 @@
               art: ["🧩", "🗺️", "✈️"],
               title: "1. 大灣區拼圖與旅遊",
               desc: "先拼出大灣區十一個城市地圖，再進入旅遊模式點按城市打開風景相冊！"
+            },
+            {
+              key: "cp",
+              cardClass: "cp-card",
+              art: ["🛂", "📸", "👍"],
+              title: "2. 皇崗口岸自助通道",
+              desc: "模擬「合作查驗」自助通道：面部拍照、按指模、再影相，三關順利過關！"
             }
           ]
         },
@@ -9945,6 +10822,7 @@
         const recycleScreen = document.getElementById("recycle-screen");
         const bwScreen = document.getElementById("bw-screen");
         const gbaScreen = document.getElementById("gba-screen");
+        const cpScreen = document.getElementById("cp-screen");
 
         const themesGrid = document.getElementById("themes-grid");
         const themeHeroBadge = document.getElementById("theme-hero-badge");
@@ -9959,6 +10837,7 @@
         const recycleGame = createRecycleGame();
         const bwGame = createBigWasterGame();
         const gbaGame = createGbaGame();
+        const cpGame = createCheckpointGame();
         let currentScreen = "home";
         let activeTheme = THEMES[2];
 
@@ -9971,6 +10850,7 @@
           recycleGame.stop();
           bwGame.stop();
           gbaGame.stop();
+          cpGame.stop();
 
           homeScreen.classList.remove("active");
           themeScreen.classList.remove("active");
@@ -9982,6 +10862,7 @@
           recycleScreen.classList.remove("active");
           bwScreen.classList.remove("active");
           gbaScreen.classList.remove("active");
+          cpScreen.classList.remove("active");
           currentScreen = name;
 
           if (name === "home") {
@@ -10012,6 +10893,9 @@
           } else if (name === "gba") {
             gbaScreen.classList.add("active");
             gbaGame.start();
+          } else if (name === "cp") {
+            cpScreen.classList.add("active");
+            cpGame.start();
           }
         }
 
@@ -10172,6 +11056,7 @@
         document.getElementById("recycle-home-btn").addEventListener("click", () => openTheme(THEMES[3], false));
         document.getElementById("bw-home-btn").addEventListener("click", () => openTheme(THEMES[3], false));
         document.getElementById("gba-home-btn").addEventListener("click", () => openTheme(THEMES[4], false));
+        document.getElementById("cp-home-btn").addEventListener("click", () => openTheme(THEMES[4], false));
 
         window.addEventListener("resize", () => {
           if (currentScreen === "ev") evGame.resize();
